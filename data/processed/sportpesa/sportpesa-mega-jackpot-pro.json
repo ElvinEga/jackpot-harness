@@ -27742,5 +27742,141 @@
     "away_team": "Lusitania FC Lourosa",
     "score": "1-2",
     "result": "away"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "Coventry City",
+    "away_team": "Crystal Palace",
+    "score": "3-2",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "Sevilla FC",
+    "away_team": "Real Betis Seville",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "Lille OSC",
+    "away_team": "Olympique Lyon",
+    "score": "0-1",
+    "result": "away"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "FC Groningen",
+    "away_team": "SC Heerenveen",
+    "score": "1-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "IK Sirius",
+    "away_team": "Djurgardens IF",
+    "score": "1-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "AC Horsens",
+    "away_team": "Silkeborg IF",
+    "score": "3-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "US Avellino",
+    "away_team": "Mantova 1911",
+    "score": "4-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "1. FC Slovacko Uherske Hradiste",
+    "away_team": "FC Hradec Kralove",
+    "score": "4-2",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "APO Levadiakos FC",
+    "away_team": "Atromitos Athinon",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "FC Augsburg",
+    "away_team": "FSV Mainz",
+    "score": "3-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "Panaitolikos Agrinio",
+    "away_team": "Volos NPS",
+    "score": "1-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "KFUM Oslo",
+    "away_team": "SK Brann",
+    "score": "3-4",
+    "result": "away"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "Rodina Moscow",
+    "away_team": "Lokomotiv Moscow",
+    "score": "0-1",
+    "result": "away"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "Kristiansund BK",
+    "away_team": "Sandefjord Fotball",
+    "score": "2-2",
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "FC Lorient",
+    "away_team": "Stade Rennais FC",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "SS Arezzo",
+    "away_team": "Calcio Padova",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-22",
+    "jackpot_id": 209,
+    "home_team": "FC Nordsjaelland",
+    "away_team": "FC Copenhagen",
+    "score": "5-0",
+    "result": "home"
   }
 ]
