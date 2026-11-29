@@ -53440,5 +53440,185 @@
     "score": "0-0",
     "odds": 3.0,
     "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Coventry",
+    "away_team": "Crystal Palace",
+    "league": "England – Premier League",
+    "score": "3-2",
+    "odds": 2.4,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Bournemouth",
+    "away_team": "Nottingham Forest",
+    "league": "England – Premier League",
+    "score": "2-0",
+    "odds": 1.95,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Kilmarnock",
+    "away_team": "Aberdeen",
+    "league": "Scotland – Premiership",
+    "score": "2-4",
+    "odds": 1.5,
+    "result": "away"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Stoke City",
+    "away_team": "Birmingham",
+    "league": "England – Championship",
+    "score": "1-0",
+    "odds": 1.4,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Bolton",
+    "away_team": "Portsmouth",
+    "league": "England – Championship",
+    "score": "1-1",
+    "odds": 2.4,
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Swansea",
+    "away_team": "West Brom",
+    "league": "England – Championship",
+    "score": "2-2",
+    "odds": 1.5,
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Lincoln",
+    "away_team": "Wrexham",
+    "league": "England – Championship",
+    "score": "0-1",
+    "odds": 1.42,
+    "result": "away"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Rayo Vallecano",
+    "away_team": "Valencia",
+    "league": "Spain – La Liga",
+    "score": "0-1",
+    "odds": 1.93,
+    "result": "away"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Sevilla",
+    "away_team": "Real Betis",
+    "league": "Spain – La Liga",
+    "score": "1-1",
+    "odds": 2.25,
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "FC St. Pauli",
+    "away_team": "VfL Bochum",
+    "league": "Germany – 2. Bundesliga",
+    "score": "2-0",
+    "odds": 2.1,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Strasbourg",
+    "away_team": "Stade Brestois 29",
+    "league": "France – Ligue 1",
+    "score": "0-1",
+    "odds": 2.9,
+    "result": "away"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Lille",
+    "away_team": "Lyon",
+    "league": "France – Ligue 1",
+    "score": "0-1",
+    "odds": 2.35,
+    "result": "away"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Tenerife",
+    "away_team": "Mallorca",
+    "league": "Spain – Segunda División",
+    "score": "0-0",
+    "odds": 1.35,
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Karlsruher SC",
+    "away_team": "VfL Osnabrück",
+    "league": "Germany – 2. Bundesliga",
+    "score": "0-0",
+    "odds": 2.25,
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "1. FC Kaiserslautern",
+    "away_team": "Dynamo Dresden",
+    "league": "Germany – 2. Bundesliga",
+    "score": "2-2",
+    "odds": 2.2,
+    "result": "draw"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Cordoba",
+    "away_team": "Oviedo",
+    "league": "Spain – Segunda División",
+    "score": "3-0",
+    "odds": 1.95,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Sassuolo",
+    "away_team": "Genoa",
+    "league": "Italy – Serie A",
+    "score": "0-2",
+    "odds": 2.45,
+    "result": "away"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "FC Augsburg",
+    "away_team": "FSV Mainz 05",
+    "league": "Germany – Bundesliga",
+    "score": "3-1",
+    "odds": 1.46,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Racing Santander",
+    "away_team": "Real Sociedad",
+    "league": "Spain – La Liga",
+    "score": "3-2",
+    "odds": 2.1,
+    "result": "home"
+  },
+  {
+    "date": "2026-11-21",
+    "home_team": "Lorient",
+    "away_team": "Rennes",
+    "league": "France – Ligue 1",
+    "score": "1-1",
+    "odds": 2.9,
+    "result": "draw"
   }
 ]
