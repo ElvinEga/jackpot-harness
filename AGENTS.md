@@ -79,7 +79,7 @@ analysis.
 ## Derived JSON
 
 `uv run python src/build_json.py` regenerates `data/processed/<bookmaker>/<same-stem>.json` from
-`data/raw/`. Each file is a flat JSON array of one object per match row, 43157 records in total:
+`data/raw/`. Each file is a flat JSON array of one object per match row, 43194 records in total:
 
 ```json
 {
@@ -96,7 +96,7 @@ analysis.
 Conversions the generator applies, all lossless apart from the last:
 - SportPesa headers are renamed to the shared snake_case vocabulary (`JackpotId` to `jackpot_id`,
   `Home` to `home_team`) and `result` is lowercased throughout. That is **not** one key set: the
-  SportPesa scrape has no league or price columns, so its 3468 records carry `jackpot_id` and omit
+  SportPesa scrape has no league or price columns, so its 3485 records carry `jackpot_id` and omit
   `league` and `odds` as keys entirely. Read them with `.get("league")` / `.get("odds")` — `m["odds"]`
   raises `KeyError` on every SportPesa row, and `sum(1 for m in rows if m["odds"] is None)` silently
   under-counts by that whole file.
@@ -131,29 +131,31 @@ sync:seasons` chains the fetch and the build below.
 `/data/seasons/premier_league/<season>.json` exactly like the jackpot mirror is at
 `/data/<bookmaker>/`.
 
-**The season set holds no unplayed fixtures** — 30514 rows, exactly one null result (the Bastia v Red
+**The season set holds no unplayed fixtures** — 31007 rows, exactly one null result (the Bastia v Red
 Star gap below), and every other row has been played. The only future matches available are
 `https://www.football-data.co.uk/fixtures.csv`, the site's rolling card, which `src/fetch_seasons.py`
 also downloads into `data/seasons/fixtures.csv` and `src/build_seasons.py` converts to
 `data/processed/seasons/fixtures.json` (it is a top-level file, not a competition folder, so
 `build_fixtures()` is its own step). Same column vocabulary as the season CSVs minus every result
 column, so each record carries `score`, `goals`, `result`, `half_time_*` and `stats` as null or empty
-and only the market-average prices. Measured on the 2026-11-21 sync: 190 fixtures over four dates
-(2026-11-20 → 2026-11-23) across 21 divisions — the repo's seventeen plus `E2`, `E3`, `EC`, `SC2` and
-`SC3`, England's Leagues 1 and 2 and the National plus Scotland's Leagues 1 and 2. Those 46 rows have
+and only the market-average prices. Measured on the 2026-12-12 sync: 184 fixtures over five dates
+(2026-12-10 → 2026-12-14) across 21 divisions — the repo's seventeen plus `E2`, `E3`, `SC2` and
+`SC3`, England's Leagues 1 and 2 plus Scotland's Leagues 1 and 2. Those 34 rows have
 `league: null` and no history folder to learn from. **The division set is the site's calendar, not a
-data-quality signal**: it changed between two syncs nine days apart, so `problem_with_fixtures()`
+data-quality signal**: it changes between syncs — the 2026-11-12 and 2026-11-21 cards differed nine
+days apart, and the 2026-11-21 card carried `EC` where the 2026-12-12 one did not — so
+`problem_with_fixtures()`
 gates on shape (the `Div`/`Date`/`Time`/`HomeTeam`/`AwayTeam` header, a `Div` on every row, parseable
 dates) and never on which leagues appear. Every `Date`, `Time` and `Div` is filled and every row has
 a full `Avg*`/`Max*` price set. **The card is not guaranteed to hold only future matches**: the site
 refreshes it on its own schedule, so it can still list a weekend the season files have already
 accumulated — on the 2026-11-12 sync 147 of its 160 rows appeared as decided fixtures in a season file
 (`data/seasons/fixtures.csv` was unchanged since the morning while seventeen season CSVs gained 150
-rows). The 2026-11-21 card overlaps the season set on zero rows, which is the normal case and is not
-something to rely on. Dedupe any union of the card and the season set on
+rows). The 2026-11-21 and 2026-12-12 cards overlap the season set on zero rows, which is the normal
+case and is not something to rely on. Dedupe any union of the card and the season set on
 `(date, home_team, away_team)`; never assume the card is the future.
 
-30514 matches in total across the seventeen competitions (380 per completed season for EPL, La Liga and
+31007 matches in total across the seventeen competitions (380 per completed season for EPL, La Liga and
 Serie A, 306 for Bundesliga, Eredivisie and `liga_1`; Ligue 1 has 380 for 2021-2022 and 2022-2023
 then 306 from 2023-2024, when it dropped to 18 clubs; `jupiter_league` has 306 for 2021-2022 and
 2022-2023, 312, 312 and 311 for the three seasons it ran 16 clubs plus playoffs, then 18 clubs
@@ -164,10 +166,10 @@ its 14-club seasons, then 233 and 236 as the playoff block shrank). Each second 
 double round-robin its club count implies: `efl_championship` 552 (24 clubs), `laliga_segunda` 462
 (22), `serie_b` 380 (20), `bundesliga_2` 306 (18), `sco_championship` 180 (10 clubs, four meetings
 per pair); `ligue_2` runs 380, 380, 379 then 306 — 2023-2024 is one fixture short at source, the
-second Troyes v Valenciennes meeting. The in-progress 2026-2027 files (1769 rows in all)
-hold 100 EPL, 180 Championship, 119 La Liga, 151 Segunda, 81 Bundesliga, 99 2. Bundesliga, 110 Serie
-A, 110 Serie B, 90 Ligue 1, 108 Ligue 2, 108 Eredivisie, 98 Portugal, 99 Belgium, 75 Premiership, 73
-Scottish Championship, 99 Turkey and 69 Greece matches as of the 2026-11-21 sync. One object per
+second Troyes v Valenciennes meeting. The in-progress 2026-2027 files (2262 rows in all)
+hold 140 EPL, 240 Championship, 152 La Liga, 187 Segunda, 108 Bundesliga, 126 2. Bundesliga, 140 Serie
+A, 160 Serie B, 117 Ligue 1, 126 Ligue 2, 134 Eredivisie, 116 Portugal, 117 Belgium, 101 Premiership,
+83 Scottish Championship, 126 Turkey and 89 Greece matches as of the 2026-12-12 sync. One object per
 match, sorted by `(date, home_team)`; the ~100 source columns are reduced to 19 fields, variable
 parts grouped:
 
@@ -260,12 +262,12 @@ data/processed/teams/canonical.json  -- the same variant -> id map, for offline 
 data/processed/teams/review.csv      -- ids the data cannot name one club for
 ```
 
-Measured on the current data: 147,722 name occurrences and 5,033 distinct normalised spellings
-collapse to 3,829 ids; 1,396 spellings are remapped and those carry 31,612 occurrences. Jackpot,
-season and fixtures-card vocabulary is 5,236, 416 and 380 raw names (86,314, 61,028 and 380
-occurrences — the three sum to the 147,722). No two season spellings name the same club: 416 season
-spellings give 416 ids, and the card's 380 add 75 more (305 of them are spellings the season files
-already use) for 491 across 491. 73 season and 68 card spellings are still rewritten by the map —
+Measured on the current data: 148,770 name occurrences and 5,033 distinct normalised spellings
+collapse to 3,827 ids; 1,399 spellings are remapped and those carry 31,836 occurrences. Jackpot,
+season and fixtures-card vocabulary is 5,238, 416 and 368 raw names (86,388, 62,014 and 368
+occurrences — the three sum to the 148,770). No two season spellings name the same club: 416 season
+spellings give 416 ids, and the card's 368 add 51 more (317 of them are spellings the season files
+already use) for 468 across 468. 73 season and 62 card spellings are still rewritten by the map —
 `RCD Mallorca` to `mallorca` — they just land on a club nothing else claims, so the collisions the map
 exists for are the bookmakers'. The artifacts are generated, never hand-edited — change a rule in
 the script and re-run.
@@ -322,13 +324,13 @@ Three guards keep a merge from inventing fixtures between real clubs:
   appears in, and any id that ends up on both sides of one row is a merge that invented a meeting. The
   report must print `0 ids appear against themselves` — every rule above is re-run until it does, and a
   non-zero count means undo the newest edge rather than widening a strip list.
-- **`review.csv`** (517 rows) lists what the data cannot name one club for, in four kinds:
-  `rows in 2+ countries` (5), `short name, 2+ confirmed owners` (46), `short name, nothing faces the
-  owner` (462) and `kept apart by hand` (4). `fixable` is `no` for a spelling shared across countries
+- **`review.csv`** (514 rows) lists what the data cannot name one club for, in four kinds:
+  `rows in 2+ countries` (5), `short name, 2+ confirmed owners` (45), `short name, nothing faces the
+  owner` (460) and `kept apart by hand` (4). `fixable` is `no` for a spelling shared across countries
   or a pair decided by hand (9 rows) and `by hand` for the fold candidates the evidence can rank but
   not prove — those name their suggested owners in `variants`, so promoting one is a one-line
   `EXTRA_MERGES` edge; there is no `yes` row, because every droppable edge is now caught by the
-  guards above. The five country rows are `arsenal` (England 216 / Belarus 3),
+  guards above. The five country rows are `arsenal` (England 220 / Belarus 3),
   `athletic` (`Athletic Club`: Spain 38 / Brazil 9), `river_plate_uru` (Argentina 2 / Uruguay 2 /
   Paraguay 1), `defensor_sporting` (Uruguay 4 / Colombia 1), `liverpool_montevideo` (Uruguay 3 /
   Colombia 1). They stay merged and carry the cost: no crest for `athletic` (Bilbao's file is
@@ -336,8 +338,8 @@ Three guards keep a merge from inventing fixtures between real clubs:
   keyed on them.
 
 What reads the id: `src/lib/teams.ts` (appearances, H2H, form, the team lists), the mozzart extract
-dedupe in `src/lib/data.ts` and the analysis dedupe in `src/lib/analytics.ts` (30,577 distinct mozzart
-fixtures become 30,548 once "Arsenal" and "Arsenal FC" are one club), `src/lib/seasonsAnalytics.ts`
+dedupe in `src/lib/data.ts` and the analysis dedupe in `src/lib/analytics.ts` (30,597 distinct mozzart
+fixtures become 30,568 once "Arsenal" and "Arsenal FC" are one club), `src/lib/seasonsAnalytics.ts`
 and `src/lib/seasonsPredictor.ts`, the team filters in the seasons dashboard and the versus/actions
 modals, and `getLogo`. Display strings stay raw: lists and standings show each id's most frequent
 spelling in the current selection. **Never compare raw team strings — canonicalise both sides.**
@@ -349,15 +351,15 @@ crest was sourced, not who plays there (`celta_vigo` and `real_sociedad` each ap
 `src/lib/logoRegistry.ts` from the same table, so files and registry cannot drift; `MAPPING` also
 exports `snake` and `MANUAL_ALIASES`, which `build_teams.py` imports. `getLogo()` order: `normalizeTeam`
 → `TEAM_ALIASES` → `TEAM_LOGOS`, then `canonicalTeam` and that again — coverage 45.4% of jackpot name
-occurrences, up from 38.2% on name alone: 315 spellings (6,204 rows — `Manchester Utd` 212,
-`Atl. Madrid` 186, `AS Roma` 158) resolve only through the canonical step. Season coverage is 82.8%,
-up from 82.0%: the whole gain is three Scottish spellings the crest files don't carry
-(`Dundee United` 200 rows → `dundee_utd`, `Raith Rvs` 195 → `raith`, `Inverness C` 123 →
+occurrences, up from 38.2% on name alone: 316 spellings (6,231 rows — `Manchester Utd` 212,
+`Atl. Madrid` 186, `AS Roma` 158) resolve only through the canonical step. Season coverage is 83.1%,
+up from 82.3%: the whole gain is three Scottish spellings the crest files don't carry
+(`Dundee United` 204 rows → `dundee_utd`, `Raith Rvs` 197 → `raith`, `Inverness C` 125 →
 `inverness_caledonian_thistle`). 304 of the 416 season clubs have a file and all 304 keys are used.
-The jackpot data (3,819 ids) reaches 299 of the 304 files; the five it cannot name are `amedspor`,
+The jackpot data (3,817 ids) reaches 299 of the 304 files; the five it cannot name are `amedspor`,
 `corum`, `iraklis` and `kalamata` — clubs only the season set tickets — plus `karlsruhe`, which is a
 live split rather than a gap: the jackpots write `Karlsruher`/`Karlsruher SC` (id `karlsruher_sc`) and
-`data/seasons/bundesliga_2/` writes `Karlsruhe` (id `karlsruhe`, 181 rows), and the token-subset fold
+`data/seasons/bundesliga_2/` writes `Karlsruhe` (id `karlsruhe`, 184 rows), and the token-subset fold
 cannot see a pair whose tokens merely differ by a suffix. One `EXTRA_MERGES` edge onto the crest-key
 spelling closes it.
 `src/components/TeamLogo.tsx` sits each crest on a light chip (`bg-muted dark:bg-white/30`) so dark
@@ -377,8 +379,8 @@ load the SVG as an image and read the parser error.
   suffix (`home`/`draw`/`away`). They are not goal counts; exclude them from any aggregate over
   `score`.
 - The season CSVs are all CRLF and 53 of the 102 carry a UTF-8 **BOM** before `Div` (every
-  competition's last three seasons, plus EPL 2021-2022 and `ligue_2` 2022-2023). Open them with
-  `encoding='utf-8-sig'` or the first column becomes `'\ufeffDiv'`.
+  competition's last three seasons, plus EPL 2021-2022 and `ligue_2` 2022-2023). `fixtures.csv` carries
+  one too. Open them with `encoding='utf-8-sig'` or the first column becomes `'\ufeffDiv'`.
 - Two scrape defects are blanked at source by the `REPAIRS` list in `src/fetch_seasons.py`, which is
   re-applied on every download so a hand fix never freezes a file. The Utrecht v Go Ahead Eagles row
   (08/09/2026) of `data/seasons/eredivisie/2026-2027.csv` still arrives with a corrupted odds block —
@@ -400,8 +402,8 @@ load the SVG as an image and read the parser error.
   `index.json` counts read 24 and 18 teams rather than 25 and 19. Dedupe club names before counting
   fixtures per side anyway: the defect is the source's, and it can come back with the next row.
 - The six second tiers appear in the jackpot CSVs under exactly the strings the season set now uses,
-  so they join (`England – Championship` 176 rows, `Spain – Segunda División` 136, `Germany – 2.
-  Bundesliga` 32, `France – Ligue 2` 17, `Italy – Serie B` 12, `Scotland – Championship` 2), with one
+  so they join (`England – Championship` 180 rows, `Spain – Segunda División` 138, `Germany – 2.
+  Bundesliga` 35, `France – Ligue 2` 17, `Italy – Serie B` 12, `Scotland – Championship` 2), with one
   exception: 3 mozzart rows say `Spain – Segunda Division` without the accent and will not match.
   `Brazil – Serie B` (71 jackpot rows) has no football-data.co.uk coverage at all.
 - Eight `odds` cells sit far above any plausible 1X2 price (130, 135, 170, 185, 195, 270, 270, 295) —
