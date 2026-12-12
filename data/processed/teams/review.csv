@@ -1,5 +1,5 @@
 key,kind,fixable,countries,variants
-arsenal,rows in 2+ countries,no,England=216;Belarus=3,"arsenal(Belarus:3,England:216)"
+arsenal,rows in 2+ countries,no,England=220;Belarus=3,"arsenal(Belarus:3,England:220)"
 athletic,rows in 2+ countries,no,Spain=38;Brazil=9,"athletic_club(Brazil:9,Spain:38)<-"
 defensor_sporting,rows in 2+ countries,no,Uruguay=4;Colombia=1,"defensor_sporting(Colombia:1,Uruguay:4)"
 liverpool_montevideo,rows in 2+ countries,no,Uruguay=3;Colombia=1,"liverpool_montevideo(Colombia:1,Uruguay:3)"
@@ -30,12 +30,11 @@ america_cali,"short name, nothing faces the owner",by hand,,"america_de_cali(39)
 america_de_cali,"short name, nothing faces the owner",by hand,,america_de_cali_col(2) (no shared fixture)
 america_mineiro,"short name, nothing faces the owner",by hand,,america_fc_mg(4) (no shared fixture)
 ancona,"short name, nothing faces the owner",by hand,,"ancona_matelica(3), ancona_metalica(1) (no shared fixture)"
-annan,"short name, nothing faces the owner",by hand,,annan_athletic(4) (no shared fixture)
 antigua,"short name, nothing faces the owner",by hand,,antigua_and_barbuda(1) (no shared fixture)
 apoel,"short name, 2+ confirmed owners",by hand,,"apoel_nicosia(21), apoel_nikosia(2)"
 apollon,"short name, 2+ confirmed owners",by hand,,"apollon_limassol(3), apollon_s(3), apollon_smyrnis(1)"
 arda,"short name, nothing faces the owner",by hand,,"arda_kardzhali(9), arda_kardzhall(2) (no shared fixture)"
-arezzo,"short name, nothing faces the owner",by hand,,ss_arezzo(3) (no shared fixture)
+arezzo,"short name, nothing faces the owner",by hand,,ss_arezzo(4) (no shared fixture)
 argentino_quilmes,"short name, nothing faces the owner",by hand,,argentino_de_quilmes(3) (no shared fixture)
 arzignano,"short name, nothing faces the owner",by hand,,arzignano_valchiampo(1) (no shared fixture)
 asan_chungnam,"short name, nothing faces the owner",by hand,,chungnam_asan(2) (no shared fixture)
@@ -137,7 +136,7 @@ detroit,"short name, nothing faces the owner",by hand,,detroit_city(4) (no share
 dila,"short name, nothing faces the owner",by hand,,dila_gori(7) (no shared fixture)
 dinamo_bucuresti,"short name, nothing faces the owner",by hand,,dinamo_bucuresti_1948(3) (no shared fixture)
 dinamo_zagreb,"short name, nothing faces the owner",by hand,,gnk_dinamo_zagreb(1) (no shared fixture)
-djurgardens,"short name, nothing faces the owner",by hand,,djurgardens_if(6) (no shared fixture)
+djurgardens,"short name, nothing faces the owner",by hand,,djurgardens_if(7) (no shared fixture)
 dorking,"short name, nothing faces the owner",by hand,,dorking_wanderers(10) (no shared fixture)
 dover,"short name, nothing faces the owner",by hand,,dover_athletic(2) (no shared fixture)
 drita,"short name, nothing faces the owner",by hand,,drita_gjilan(4) (no shared fixture)
@@ -392,8 +391,8 @@ resovia,"short name, nothing faces the owner",by hand,,"cwks_resovia(1), r_resov
 rigas,"short name, nothing faces the owner",by hand,,rigas_fs(4) (no shared fixture)
 rimini,"short name, nothing faces the owner",by hand,,rimini_fc_1912(1) (no shared fixture)
 rionegro_aguilas,"short name, nothing faces the owner",by hand,,aguilas_doradas_rionegro(3) (no shared fixture)
-rodina,"short name, nothing faces the owner",by hand,,rodina_moskva(1) (no shared fixture)
-rotterdam,"short name, 2+ confirmed owners",by hand,,"excelsior(182), feyenoord(275), sparta_rotterdam(236)"
+rodina,"short name, nothing faces the owner",by hand,,"rodina_moscow(1), rodina_moskva(1) (no shared fixture)"
+rotterdam,"short name, 2+ confirmed owners",by hand,,"excelsior(184), feyenoord(278), sparta_rotterdam(238)"
 rouen,"short name, nothing faces the owner",by hand,,quevilly_rouen_metropole(2) (no shared fixture)
 rudes,"short name, nothing faces the owner",by hand,,rudes_zagreb(1) (no shared fixture)
 ruzomberok,"short name, nothing faces the owner",by hand,,mfk_ruzomberok(2) (no shared fixture)
@@ -421,7 +420,6 @@ shandong,"short name, nothing faces the owner",by hand,,"shandong_luneng(3), sha
 shimizu,"short name, nothing faces the owner",by hand,,"shimizu_s_pulse(4), shimizu_sp(12) (no shared fixture)"
 shmona,"short name, nothing faces the owner",by hand,,"ironi_kiryat_shmona(1), kiryat_shmona(2) (no shared fixture)"
 siauliai,"short name, nothing faces the owner",by hand,,siauliai_fa(4) (no shared fixture)
-silkeborg,"short name, nothing faces the owner",by hand,,silkeborg_if(8) (no shared fixture)
 skovde,"short name, nothing faces the owner",by hand,,skovde_aik(4) (no shared fixture)
 slask_wroclaw,"short name, nothing faces the owner",by hand,,wks_slask_wroclaw(1) (no shared fixture)
 sochi,"short name, 2+ confirmed owners",by hand,,"pfc_sochi(2), pfk_sochi(5)"
@@ -430,12 +428,11 @@ sol_america,"short name, nothing faces the owner",by hand,,"sol_de_america(11), 
 sol_de_america,"short name, nothing faces the owner",by hand,,sol_de_america_villa_elisa(2) (no shared fixture)
 sollentuna,"short name, nothing faces the owner",by hand,,sollentuna_fk(3) (no shared fixture)
 sp_luqueno,"short name, nothing faces the owner",by hand,,sp_luqueno_par(3) (no shared fixture)
-sparta,"short name, 2+ confirmed owners",by hand,,"sparta_praha(4), sparta_rotterdam(236)"
+sparta,"short name, 2+ confirmed owners",by hand,,"sparta_praha(4), sparta_rotterdam(238)"
 spartans,"short name, nothing faces the owner",by hand,,hamrun_spartans(3) (no shared fixture)
 sporting_cristal,"short name, nothing faces the owner",by hand,,sporting_cristal_per(2) (no shared fixture)
 st_albans,"short name, nothing faces the owner",by hand,,st_albans_saints(1) (no shared fixture)
 stabaek,"short name, nothing faces the owner",by hand,,stabaek_if(4) (no shared fixture)
-stirling,"short name, 2+ confirmed owners",by hand,,"stirling_albion(2), stirling_un(2)"
 stockholm,"short name, nothing faces the owner",by hand,,"aik_stockholm(7), stockholm_internazionale(2) (no shared fixture)"
 szeged,"short name, nothing faces the owner",by hand,,szeged_csanad_grosics_akademia(2) (no shared fixture)
 talavera,"short name, nothing faces the owner",by hand,,talavera_de_la_reina(1) (no shared fixture)
