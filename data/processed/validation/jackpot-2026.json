@@ -15,12 +15,12 @@
     },
     "current": {
       "n": 2240,
-      "correctPicks": 774,
-      "correctScores": 293,
-      "accuracy": 34.55,
-      "exactScore": 13.08,
-      "logLoss": 1.1145,
-      "brier": 0.6782
+      "correctPicks": 806,
+      "correctScores": 300,
+      "accuracy": 35.98,
+      "exactScore": 13.39,
+      "logLoss": 1.1099,
+      "brier": 0.6748
     }
   },
   {
@@ -39,12 +39,36 @@
     },
     "current": {
       "n": 1877,
-      "correctPicks": 648,
+      "correctPicks": 686,
       "correctScores": 244,
-      "accuracy": 34.52,
+      "accuracy": 36.55,
       "exactScore": 13,
-      "logLoss": 1.1131,
-      "brier": 0.6771
+      "logLoss": 1.1075,
+      "brier": 0.6731
+    }
+  },
+  {
+    "scenario": "History only (frozen original sample)",
+    "baselineRef": "6ac4e7e",
+    "year": "2026",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 374,
+      "correctPicks": 131,
+      "correctScores": 41,
+      "accuracy": 35.03,
+      "exactScore": 10.96,
+      "logLoss": 1.149,
+      "brier": 0.7011
+    },
+    "current": {
+      "n": 374,
+      "correctPicks": 143,
+      "correctScores": 43,
+      "accuracy": 38.24,
+      "exactScore": 11.5,
+      "logLoss": 1.1002,
+      "brier": 0.6679
     }
   },
   {
@@ -63,12 +87,12 @@
     },
     "current": {
       "n": 626,
-      "correctPicks": 254,
-      "correctScores": 67,
-      "accuracy": 40.58,
-      "exactScore": 10.7,
-      "logLoss": 1.088,
-      "brier": 0.6594
+      "correctPicks": 257,
+      "correctScores": 68,
+      "accuracy": 41.05,
+      "exactScore": 10.86,
+      "logLoss": 1.0894,
+      "brier": 0.6604
     }
   },
   {
@@ -87,12 +111,36 @@
     },
     "current": {
       "n": 453,
-      "correctPicks": 182,
-      "correctScores": 46,
-      "accuracy": 40.18,
-      "exactScore": 10.15,
-      "logLoss": 1.089,
-      "brier": 0.66
+      "correctPicks": 181,
+      "correctScores": 45,
+      "accuracy": 39.96,
+      "exactScore": 9.93,
+      "logLoss": 1.0919,
+      "brier": 0.6621
+    }
+  },
+  {
+    "scenario": "Matched pre-match 1X2 odds (frozen original sample)",
+    "baselineRef": "6ac4e7e",
+    "year": "2026",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 104,
+      "correctPicks": 36,
+      "correctScores": 10,
+      "accuracy": 34.62,
+      "exactScore": 9.62,
+      "logLoss": 1.1235,
+      "brier": 0.6851
+    },
+    "current": {
+      "n": 104,
+      "correctPicks": 38,
+      "correctScores": 11,
+      "accuracy": 36.54,
+      "exactScore": 10.58,
+      "logLoss": 1.0947,
+      "brier": 0.6642
     }
   }
 ]
