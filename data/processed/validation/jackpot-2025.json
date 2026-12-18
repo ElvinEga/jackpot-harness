@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "History only",
+    "baselineRef": "6ac4e7e",
+    "year": "2025",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 1073,
+      "correctPicks": 385,
+      "correctScores": 120,
+      "accuracy": 35.88,
+      "exactScore": 11.18,
+      "logLoss": 1.1724,
+      "brier": 0.7088
+    },
+    "current": {
+      "n": 1073,
+      "correctPicks": 389,
+      "correctScores": 152,
+      "accuracy": 36.25,
+      "exactScore": 14.17,
+      "logLoss": 1.1069,
+      "brier": 0.6729
+    }
+  },
+  {
+    "scenario": "Matched pre-match 1X2 odds",
+    "baselineRef": "6ac4e7e",
+    "year": "2025",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 286,
+      "correctPicks": 112,
+      "correctScores": 30,
+      "accuracy": 39.16,
+      "exactScore": 10.49,
+      "logLoss": 1.1099,
+      "brier": 0.6722
+    },
+    "current": {
+      "n": 286,
+      "correctPicks": 114,
+      "correctScores": 51,
+      "accuracy": 39.86,
+      "exactScore": 17.83,
+      "logLoss": 1.0809,
+      "brier": 0.6545
+    }
+  }
+]
