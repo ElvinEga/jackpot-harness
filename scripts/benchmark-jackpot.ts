@@ -49,11 +49,31 @@ for (const competition of readdirSync('data/processed/seasons', {withFileTypes: 
 }
 const all = [...unique.values()].sort((a, b) => a.date!.localeCompare(b.date!));
 const year = process.env.BENCHMARK_YEAR || '2026';
+const checking = process.argv.includes('--check');
+if (checking && (year !== '2026' || process.env.BENCHMARK_SIZE || process.env.CURRENT_ONLY || ref !== '6ac4e7e')) {
+  throw new Error('--check requires the full 2026 cohort, pinned baseline, and both algorithms; subset overrides cannot bypass a gate.');
+}
+const frozen = JSON.parse(readFileSync('data/processed/validation/jackpot-original-sample.json', 'utf8')) as {
+  year: string; fixtures: {key: string; score: string; result: string; hasMarket: boolean}[];
+};
+const originalKeys = new Set(frozen.fixtures.map(f => f.key));
+if (originalKeys.size !== frozen.fixtures.length) throw new Error('Frozen original sample contains duplicate fixture keys.');
+const byKey = new Map(all.map(m => [key(m), m]));
+const original = year === frozen.year ? frozen.fixtures.map(f => {
+  const m = byKey.get(f.key);
+  if (!m || m.score !== f.score || m.result !== f.result || market.has(f.key) !== f.hasMarket) {
+    throw new Error(`Frozen original fixture changed or disappeared: ${f.key}`);
+  }
+  return m;
+}) : [];
+if (original.length && (original.length !== 374 || original.filter(m => market.has(key(m))).length !== 104)) {
+  throw new Error('Original sample membership must remain 374 history fixtures and 104 market fixtures.');
+}
 const candidates = all.filter(m => m.date!.startsWith(year) && m.home_goals !== null);
 // Full year by default; an explicit smaller size retains the original diagnostic sample.
 const size = process.env.BENCHMARK_SIZE ? Number(process.env.BENCHMARK_SIZE) : candidates.length;
 if (!candidates.length || !Number.isFinite(size) || size < 1) throw new Error('No valid replay fixtures or invalid BENCHMARK_SIZE.');
-const sample = candidates.filter((_, i) => i % Math.max(1, Math.ceil(candidates.length / size)) === 0);
+const sample = process.env.BENCHMARK_SIZE === '400' && original.length ? original : candidates.filter((_, i) => i % Math.max(1, Math.ceil(candidates.length / size)) === 0);
 function metrics(predictions: MatchPrediction[], rows: Match[]) {
   let correct = 0, score = 0, logLoss = 0, brier = 0;
   for (const [i, p] of predictions.entries()) {
@@ -101,10 +121,21 @@ for (const withMarket of [false, true]) {
       current: metrics(indices.map(i => current[i]), indices.map(i => rows[i]))};
     report.push(sensitivity);
     console.log(JSON.stringify(sensitivity, null, 2));
+    if (original.length) {
+      const originalIndices = rows.flatMap((m, i) => originalKeys.has(key(m)) ? [i] : []);
+      const originalResult = {...result, scenario: `${result.scenario} (frozen original sample)`,
+        baseline: old.length ? metrics(originalIndices.map(i => old[i]), originalIndices.map(i => rows[i])) : undefined,
+        current: metrics(originalIndices.map(i => current[i]), originalIndices.map(i => rows[i]))};
+      if (originalResult.current.n !== (withMarket ? 104 : 374)) throw new Error('Scored original cohort membership changed.');
+      report.push(originalResult);
+      console.log(JSON.stringify(originalResult, null, 2));
+    }
+
   }
 }
 
-if (process.argv.includes('--check')) {
+if (checking) {
+  if (report.length !== 6) throw new Error('Accuracy gate requires all six fixed cohorts.');
   if (report.some(r => !r.current.n || !r.baseline || r.current.correctPicks <= r.baseline.correctPicks || r.current.correctScores <= r.baseline.correctScores)) {
     throw new Error('Accuracy gate failed: both 1X2 and exact scores must beat the baseline in each scenario.');
   }
