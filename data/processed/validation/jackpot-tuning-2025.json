@@ -1,0 +1,30 @@
+{
+  "year": "2025",
+  "embargoDays": 2,
+  "targetSample": "even stride, requested maximum 1200",
+  "baselineRef": "6ac4e7e",
+  "baseline": {
+    "n": 1073,
+    "wins": 385,
+    "scores": 120,
+    "marketN": 286,
+    "marketWins": 112,
+    "marketScores": 30
+  },
+  "configurationsPassingAllFourMetrics": 108,
+  "selected": {
+    "weights": {
+      "goal": 4,
+      "form": 0,
+      "h2h": 0,
+      "elo": 0,
+      "market": 0.8
+    },
+    "wins": 402,
+    "scores": 158,
+    "marketWins": 119,
+    "marketScores": 49,
+    "loss": 1.1103310648665867
+  },
+  "selectionRule": "Among candidates improving both exact-score and 1X2 counts with and without market odds, maximize total correct winners; break ties by history log loss."
+}
