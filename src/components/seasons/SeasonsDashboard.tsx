@@ -53,7 +53,7 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
   const { data: allMatches = [], isLoading, error, refetch } = useSeasonMatches(activeCompetition);
   const { data: seasonIndex } = useSeasonIndex(activeCompetition);
 
-  const [activeSeason, setActiveSeason] = useState<string>("2025-2026");
+  const [selectedSeason, setSelectedSeason] = useState<string | null>(null);
   const [internalTab, setInternalTab] = useState<SeasonsTab>("explorer");
   const rawTab = controlledTab ?? internalTab;
   const currentTab =
@@ -177,12 +177,11 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
     return Array.from(set).sort().reverse();
   }, [seasonIndex, allMatches]);
 
-  // Set default season to the most complete or current season once loaded
-  useMemo(() => {
-    if (availableSeasons.length > 0 && !availableSeasons.includes(activeSeason) && activeSeason !== "all") {
-      setActiveSeason(availableSeasons[0]);
-    }
-  }, [availableSeasons, activeSeason]);
+  // Default to the latest available season until the user selects one.
+  const activeSeason =
+    selectedSeason === "all" || (selectedSeason && availableSeasons.includes(selectedSeason))
+      ? selectedSeason
+      : availableSeasons[0] ?? "";
 
   // Filter matches based on selected season (for overview, teams, fixtures)
   const seasonFilteredMatches = useMemo(() => {
@@ -342,7 +341,7 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
               <label className="text-xs font-medium text-muted-foreground">Season:</label>
               <NativeSelect
                 value={activeSeason}
-                onChange={(e) => setActiveSeason(e.target.value)}
+                onChange={(e) => setSelectedSeason(e.target.value)}
                 className="text-xs font-semibold h-8 min-w-40"
               >
                 <NativeSelectOption value="all">All Seasons Combined (2021–2027)</NativeSelectOption>
