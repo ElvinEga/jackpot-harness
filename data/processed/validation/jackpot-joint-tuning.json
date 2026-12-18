@@ -1,0 +1,112 @@
+{
+  "baselineRef": "6ac4e7e",
+  "embargoDays": 2,
+  "developmentYears": [
+    "2025",
+    "2026"
+  ],
+  "originalSampleManifestSha256": "17523b87a3fb2b2f008cdccef9e47b0974d3705e0d1f5b8200d9cd9ce424de19",
+  "groups": [
+    "Full history",
+    "Full market",
+    "Original history",
+    "Original market",
+    "Collapsed history",
+    "Collapsed market",
+    "2025 history",
+    "2025 market"
+  ],
+  "baseline": [
+    {
+      "n": 2240,
+      "wins": 741,
+      "scores": 217
+    },
+    {
+      "n": 626,
+      "wins": 215,
+      "scores": 57
+    },
+    {
+      "n": 374,
+      "wins": 131,
+      "scores": 41
+    },
+    {
+      "n": 104,
+      "wins": 36,
+      "scores": 10
+    },
+    {
+      "n": 1877,
+      "wins": 611,
+      "scores": 175
+    },
+    {
+      "n": 453,
+      "wins": 150,
+      "scores": 38
+    },
+    {
+      "n": 1073,
+      "wins": 385,
+      "scores": 120
+    },
+    {
+      "n": 286,
+      "wins": 112,
+      "scores": 30
+    }
+  ],
+  "configurationsSearched": 1815,
+  "configurationsPassingAllMetrics": 25,
+  "selectionRule": "Require strictly more correct winners and exact scores in every cohort; maximize the smallest normalized gain, then minimize historical log loss.",
+  "selected": {
+    "weights": {
+      "goal": 0,
+      "form": 0,
+      "h2h": 1,
+      "elo": 7,
+      "market": 0.7,
+      "drawRatio": 1,
+      "homeRatio": 1
+    },
+    "counts": [
+      {
+        "wins": 806,
+        "scores": 300
+      },
+      {
+        "wins": 257,
+        "scores": 68
+      },
+      {
+        "wins": 143,
+        "scores": 43
+      },
+      {
+        "wins": 38,
+        "scores": 11
+      },
+      {
+        "wins": 686,
+        "scores": 244
+      },
+      {
+        "wins": 181,
+        "scores": 45
+      },
+      {
+        "wins": 389,
+        "scores": 152
+      },
+      {
+        "wins": 114,
+        "scores": 51
+      }
+    ],
+    "margin": 0.003727865796831314,
+    "loss": 1.1089113914610509
+  },
+  "limitation": "2026 labels influence selection; these are development regression gates, not an untouched test or prospective accuracy guarantee."
+}
