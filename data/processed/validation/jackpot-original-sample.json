@@ -1,0 +1,2626 @@
+{
+  "year": "2026",
+  "baselineRef": "6ac4e7e",
+  "embargoDays": 2,
+  "selection": "Original stride-6 cohort, frozen before joint tuning.",
+  "fixtures": [
+    {
+      "key": "2026-01-03|wolves|west_ham",
+      "date": "2026-01-03",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-03|atalanta|roma",
+      "date": "2026-01-03",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-03|ceuta|andorra",
+      "date": "2026-01-03",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-03|real_zaragoza|las_palmas",
+      "date": "2026-01-03",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-10|bristol_city|watford",
+      "date": "2026-01-10",
+      "score": "5-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-10|swansea|west_brom",
+      "date": "2026-01-10",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-10|lecce|parma",
+      "date": "2026-01-10",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-10|aberdeen|glasgow_rangers",
+      "date": "2026-01-10",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-11|lecce|parma",
+      "date": "2026-01-11",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-11|levante|espanyol",
+      "date": "2026-01-11",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-11|nantes|nice",
+      "date": "2026-01-11",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-17|preston|derby",
+      "date": "2026-01-17",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-17|gent|anderlecht",
+      "date": "2026-01-17",
+      "score": "4-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-17|stoke|qpr",
+      "date": "2026-01-17",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-17|augsburg|freiburg",
+      "date": "2026-01-17",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-18|hertha|schalke",
+      "date": "2026-01-18",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-18|kocaelispor|trabzonspor",
+      "date": "2026-01-18",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-18|augsburg|freiburg",
+      "date": "2026-01-18",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-24|fulham|brighton",
+      "date": "2026-01-24",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-24|crystal_palace|chelsea",
+      "date": "2026-01-24",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-24|blackburn|watford",
+      "date": "2026-01-24",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-24|genoa|bologna",
+      "date": "2026-01-24",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-25|valencia|espanyol",
+      "date": "2026-01-25",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-25|aris|levadiakos",
+      "date": "2026-01-25",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-25|brest|toulouse",
+      "date": "2026-01-25",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-31|werder_bremen|gladbach",
+      "date": "2026-01-31",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-01-31|nottingham_forest|crystal_palace",
+      "date": "2026-01-31",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-31|athletic|real_sociedad",
+      "date": "2026-01-31",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-01-31|sparta_rotterdam|groningen",
+      "date": "2026-01-31",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-01|sparta_rotterdam|groningen",
+      "date": "2026-02-01",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-01|maribor|celje",
+      "date": "2026-02-01",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-01|granada|santander",
+      "date": "2026-02-01",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-07|fulham|everton",
+      "date": "2026-02-07",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-07|koln|leipzig",
+      "date": "2026-02-07",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-07|preston|portsmouth",
+      "date": "2026-02-07",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-07|brighton|crystal_palace",
+      "date": "2026-02-07",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-09|lecce|udinese",
+      "date": "2026-02-09",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-09|hnk_rijeka|gnk_dinamo_zagreb",
+      "date": "2026-02-09",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-14|lazio|atalanta",
+      "date": "2026-02-14",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-14|cremonese|genoa",
+      "date": "2026-02-14",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-14|cagliari|lecce",
+      "date": "2026-02-14",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-14|bradford_city|peterboro",
+      "date": "2026-02-14",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-14|torino|bologna",
+      "date": "2026-02-14",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-15|cremonese|genoa",
+      "date": "2026-02-15",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-15|basaksehir|besiktas",
+      "date": "2026-02-15",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-21|juventus|como",
+      "date": "2026-02-21",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-21|genoa|torino",
+      "date": "2026-02-21",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-21|nice|lorient",
+      "date": "2026-02-21",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-21|wrexham|ipswich",
+      "date": "2026-02-21",
+      "score": "5-3",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-22|leipzig|dortmund",
+      "date": "2026-02-22",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-22|atalanta|napoli",
+      "date": "2026-02-22",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-02-22|korona_kielce|kks_lech_poznan",
+      "date": "2026-02-22",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-25|telstar|nac_breda",
+      "date": "2026-02-25",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-25|levante|alaves",
+      "date": "2026-02-25",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-25|barracas_central|tigre",
+      "date": "2026-02-25",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-28|brighton|nottingham_forest",
+      "date": "2026-02-28",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-28|torino|lazio",
+      "date": "2026-02-28",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-02-28|preston|millwall",
+      "date": "2026-02-28",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-01|avellino|juve_stabia",
+      "date": "2026-03-01",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-01|valencia|osasuna",
+      "date": "2026-03-01",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-01|casa_pia|moreirense",
+      "date": "2026-03-01",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-04|boston_river|racing_club_montevideo",
+      "date": "2026-03-04",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-04|newcastle|manchester_united",
+      "date": "2026-03-04",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-04|luzern|young_boys",
+      "date": "2026-03-04",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-06|viborg_ff|copenhagen",
+      "date": "2026-03-06",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-06|st_pauli|eintracht_frankfurt",
+      "date": "2026-03-06",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-06|leganes|eibar",
+      "date": "2026-03-06",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-07|levante|girona",
+      "date": "2026-03-07",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-07|nice|rennes",
+      "date": "2026-03-07",
+      "score": "0-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-08|levante|girona",
+      "date": "2026-03-08",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-08|getafe|betis",
+      "date": "2026-03-08",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-08|sevilla|rayo_vallecano",
+      "date": "2026-03-08",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-11|real_madrid|man_city",
+      "date": "2026-03-11",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-11|celta_vigo|lyon",
+      "date": "2026-03-11",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-11|hnk_rijeka|strasbourg",
+      "date": "2026-03-11",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-14|west_brom|hull",
+      "date": "2026-03-14",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-14|nottingham_forest|fulham",
+      "date": "2026-03-14",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-14|betis|celta_vigo",
+      "date": "2026-03-14",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-15|crystal_palace|leeds",
+      "date": "2026-03-15",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-15|metz|toulouse",
+      "date": "2026-03-15",
+      "score": "3-4",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-15|rennes|lille",
+      "date": "2026-03-15",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-15|sporting_gijon|castellon",
+      "date": "2026-03-15",
+      "score": "4-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-17|carrarese|sampdoria",
+      "date": "2026-03-17",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-17|sparta_praha|alkmaar",
+      "date": "2026-03-17",
+      "score": "0-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-21|levante|oviedo",
+      "date": "2026-03-21",
+      "score": "4-2",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-21|lyon|monaco",
+      "date": "2026-03-21",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-21|athletic|betis",
+      "date": "2026-03-21",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-21|swansea|coventry",
+      "date": "2026-03-21",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-22|auxerre|brest",
+      "date": "2026-03-22",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-22|tottenham|nottingham_forest",
+      "date": "2026-03-22",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-22|st_pauli|freiburg",
+      "date": "2026-03-22",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-28|dumbarton|forfar_athletic",
+      "date": "2026-03-28",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-28|valladolid|burgos",
+      "date": "2026-03-28",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-03-28|atletico_paranaense|botafogo",
+      "date": "2026-03-28",
+      "score": "4-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-28|halifax_town|scunthorpe_united",
+      "date": "2026-03-28",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-28|armenia|belarus",
+      "date": "2026-03-28",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-30|newport_county|shrewsbury_town",
+      "date": "2026-03-30",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-03-30|scotland|japan",
+      "date": "2026-03-30",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-01|huesca|cultural_leonesa",
+      "date": "2026-04-01",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-01|qpr|watford",
+      "date": "2026-04-01",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-01|annecy|guingamp",
+      "date": "2026-04-01",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-04|union_berlin|st_pauli",
+      "date": "2026-04-04",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-04|eintracht_frankfurt|koln",
+      "date": "2026-04-04",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-04|rio_ave|alverca",
+      "date": "2026-04-04",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-05|lille|lens",
+      "date": "2026-04-05",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-05|metz|nantes",
+      "date": "2026-04-05",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-05|oviedo|sevilla",
+      "date": "2026-04-05",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-07|barcelona_sc|cruzeiro",
+      "date": "2026-04-07",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-07|mainz|strasbourg",
+      "date": "2026-04-07",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-11|auxerre|nantes",
+      "date": "2026-04-11",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-11|crystal_palace|newcastle",
+      "date": "2026-04-11",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-11|mainz|freiburg",
+      "date": "2026-04-11",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-11|oxford_utd|watford",
+      "date": "2026-04-11",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-12|atalanta|juventus",
+      "date": "2026-04-12",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-12|koln|werder_bremen",
+      "date": "2026-04-12",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-12|mainz|freiburg",
+      "date": "2026-04-12",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-14|cerro_porteno|junior",
+      "date": "2026-04-14",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-14|alkmaar|shakhtar_donetsk",
+      "date": "2026-04-14",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-14|arges_pitesti|cfr_1907_cluj",
+      "date": "2026-04-14",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-17|newcastle|bournemouth",
+      "date": "2026-04-17",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-17|angers|le_havre",
+      "date": "2026-04-17",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-17|kristiansund|fredrikstad_fk",
+      "date": "2026-04-17",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-18|tottenham|brighton",
+      "date": "2026-04-18",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-18|everton|liverpool",
+      "date": "2026-04-18",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-18|gladbach|mainz",
+      "date": "2026-04-18",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-19|carrarese|delfino_pescara",
+      "date": "2026-04-19",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-19|strasbourg|rennes",
+      "date": "2026-04-19",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-22|porto|sporting",
+      "date": "2026-04-22",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-22|bournemouth|leeds",
+      "date": "2026-04-22",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-22|leicester|millwall",
+      "date": "2026-04-22",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-25|west_ham|everton",
+      "date": "2026-04-25",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-25|rayo_vallecano|real_sociedad",
+      "date": "2026-04-25",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-25|chelsea|leeds",
+      "date": "2026-04-25",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-25|western_sydney_wanderers|auckland",
+      "date": "2026-04-25",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-26|west_ham|everton",
+      "date": "2026-04-26",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-26|granada|almeria",
+      "date": "2026-04-26",
+      "score": "2-4",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-26|osasuna|sevilla",
+      "date": "2026-04-26",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-04-28|cruzeiro|boca_juniors_call",
+      "date": "2026-04-28",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-28|atletico_madrid|arsenal",
+      "date": "2026-04-28",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-04-28|southampton|ipswich",
+      "date": "2026-04-28",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-02|valencia|atletico_madrid",
+      "date": "2026-05-02",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-02|paris_fc|stade_brestois_29",
+      "date": "2026-05-02",
+      "score": "4-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-02|wimbledon|huddersfield",
+      "date": "2026-05-02",
+      "score": "0-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-02|magdeburg|hertha",
+      "date": "2026-05-02",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-03|como|napoli",
+      "date": "2026-05-03",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-03|casa_pia|tondela",
+      "date": "2026-05-03",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-03|real_sociedad_san_sebastian_b|burgos",
+      "date": "2026-05-03",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-06|deportivo_la_guaira|bolivar",
+      "date": "2026-05-06",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-06|o_higgins|sao_paulo",
+      "date": "2026-05-06",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-09|stuttgart|leverkusen",
+      "date": "2026-05-09",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-09|crystal_palace|everton",
+      "date": "2026-05-09",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-09|auxerre|nice",
+      "date": "2026-05-09",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-09|nurnberg|schalke",
+      "date": "2026-05-09",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-09|leganes|santander",
+      "date": "2026-05-09",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-11|aik_stockholm|djurgardens_if",
+      "date": "2026-05-11",
+      "score": "2-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-11|leganes|santander",
+      "date": "2026-05-11",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-11|monaco|lille",
+      "date": "2026-05-11",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-13|getafe|mallorca",
+      "date": "2026-05-13",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-13|universitatea_cluj|universitatea_craiova",
+      "date": "2026-05-13",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-16|heidenheim|mainz",
+      "date": "2026-05-16",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-16|rayo_vallecano|villarreal",
+      "date": "2026-05-16",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-16|strasbourg|monaco",
+      "date": "2026-05-16",
+      "score": "5-4",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-17|cagliari|torino",
+      "date": "2026-05-17",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-17|newcastle|west_ham",
+      "date": "2026-05-17",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-17|sevilla|real_madrid",
+      "date": "2026-05-17",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-19|a_italiano|barracas_central",
+      "date": "2026-05-19",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-19|coquimbo_unido|deportes_tolima",
+      "date": "2026-05-19",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-19|tampereen_ilves|inter_turku",
+      "date": "2026-05-19",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-19|greuther_furth|dusseldorf",
+      "date": "2026-05-19",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-19|rayo_vallecano|villarreal",
+      "date": "2026-05-19",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-22|standard|charleroi",
+      "date": "2026-05-22",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-22|brighton|manchester_united",
+      "date": "2026-05-22",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-22|cultural_leonesa|burgos",
+      "date": "2026-05-22",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-23|alaves|rayo_vallecano",
+      "date": "2026-05-23",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-23|portland_timbers|san_jose_earthquakes",
+      "date": "2026-05-23",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-23|spartak_moscow|krasnodar",
+      "date": "2026-05-23",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-24|getafe|osasuna",
+      "date": "2026-05-24",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-24|burnley|wolves",
+      "date": "2026-05-24",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-05-24|acassuso|defensores_de_belgrano",
+      "date": "2026-05-24",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-28|el_geish|wadi_degla",
+      "date": "2026-05-28",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-28|kapa_kapylan_pallo|japs",
+      "date": "2026-05-28",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-30|aik_stockholm|sirius",
+      "date": "2026-05-30",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-30|real_sociedad_ii|cultural_leonesa",
+      "date": "2026-05-30",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-30|vasteras_sk_fk|ifk_goteborg",
+      "date": "2026-05-30",
+      "score": "4-5",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-30|moss_fk|stabaek",
+      "date": "2026-05-30",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-05-30|strommen|sogndal_fotball",
+      "date": "2026-05-30",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-01|gremio_fb_porto_alegrense_rs|corinthians_sp",
+      "date": "2026-06-01",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-01|londrina_ec_pr|vila_nova_fc_go",
+      "date": "2026-06-01",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-01|mitre_santiago_del_estero|deportivo_moron",
+      "date": "2026-06-01",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-06|jef_united_chiba|avispa_fukuoka",
+      "date": "2026-06-06",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-06|kashiwa_reysol|kyoto_purple_sanga",
+      "date": "2026-06-06",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-06|cheonan_city|suwon_city",
+      "date": "2026-06-06",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-07|acassuso|central_norte_salta",
+      "date": "2026-06-07",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-07|igman_konjic|stupcanica_olovo",
+      "date": "2026-06-07",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-07|morocco|norway",
+      "date": "2026-06-07",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-12|canada|bosnia_and_herzegovina",
+      "date": "2026-06-12",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-12|australia|turkiye",
+      "date": "2026-06-12",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-13|vps|kups",
+      "date": "2026-06-13",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-13|longford_town|cobh_ramblers",
+      "date": "2026-06-13",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-13|dnepr_mogilev|arsenal",
+      "date": "2026-06-13",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-13|netherlands|japan",
+      "date": "2026-06-13",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-14|ulytau|zhenis",
+      "date": "2026-06-14",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-14|torpedo_belaz_zhodino|slavia_mozyr",
+      "date": "2026-06-14",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-14|ao_itabaiana_se|ituano_fc_sp",
+      "date": "2026-06-14",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-20|brage|ifk_varnamo",
+      "date": "2026-06-20",
+      "score": "5-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-20|norrby_if|nordic_united",
+      "date": "2026-06-20",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-20|crb|fortaleza",
+      "date": "2026-06-20",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-21|smedby_ais|ifk_haninge",
+      "date": "2026-06-21",
+      "score": "1-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-21|deportivo_madryn|club_atletico_los_andes",
+      "date": "2026-06-21",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-21|sao_bernardo|ec_juventude_rs",
+      "date": "2026-06-21",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-26|congo_dr|uzbekistan",
+      "date": "2026-06-26",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-26|gif_sundsvall|ostersunds_fk",
+      "date": "2026-06-26",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-28|aatvidabergs_ff|rosengaard_1917",
+      "date": "2026-06-28",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-28|turun_palloseura|ff_jaro",
+      "date": "2026-06-28",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-06-28|olympic|eskilsminne_if",
+      "date": "2026-06-28",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-04|club_ciudad_de_bolivar|godoy_cruz",
+      "date": "2026-07-04",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-04|san_martin_burzaco|liniers",
+      "date": "2026-07-04",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-04|torpedo_belaz_zhodino|isloch_minsk_r",
+      "date": "2026-07-04",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-05|grobina|tukums_2000_tss",
+      "date": "2026-07-05",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-05|defensores_unidos|argentino_de_merlo",
+      "date": "2026-07-05",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-11|universitatea_craiova|universitatea_cluj",
+      "date": "2026-07-11",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-11|ka_akureyri|ia_akranes",
+      "date": "2026-07-11",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-11|arsenal|vitebsk",
+      "date": "2026-07-11",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-13|vaajakoski|ff_jaro_akademia",
+      "date": "2026-07-13",
+      "score": "5-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-13|avai_fc_sc|nautico_pe",
+      "date": "2026-07-13",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-18|adt|universitario",
+      "date": "2026-07-18",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-18|zenit|spartak_moscow",
+      "date": "2026-07-18",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-18|start|rosenborg_bk",
+      "date": "2026-07-18",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-20|ifk_varnamo|ljungskile_sk",
+      "date": "2026-07-20",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-20|ec_sao_luiz_rs|alagoano_al",
+      "date": "2026-07-20",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-25|agf_aarhus|brondby",
+      "date": "2026-07-25",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-25|estudiantes_l_p|independiente_rivadavia",
+      "date": "2026-07-25",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-25|gremio|fluminense",
+      "date": "2026-07-25",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-26|sogndal_fotball|ranheim",
+      "date": "2026-07-26",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-26|atletico_tucuman|independiente_rivadavia",
+      "date": "2026-07-26",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-07-26|internacional_de_bogota|america_de_cali",
+      "date": "2026-07-26",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-01|voluntari|uta_arad",
+      "date": "2026-08-01",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-01|belgrano_cordoba|argentinos_jrs",
+      "date": "2026-08-01",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-01|oulu|tampereen_ilves",
+      "date": "2026-08-01",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-01|if_brommapojkarna|malmo_ff",
+      "date": "2026-08-01",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-03|pfk_arsenal_tula|torpedo_moscow",
+      "date": "2026-08-03",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-03|bohemians_prague_1905|hradec_kralove",
+      "date": "2026-08-03",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-03|pardubice|jablonec",
+      "date": "2026-08-03",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-08|leyton_orient_london|oxford_utd",
+      "date": "2026-08-08",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-08|waregem|genk",
+      "date": "2026-08-08",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-08|boulogne|nancy",
+      "date": "2026-08-08",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-08|sochaux|saint_etienne",
+      "date": "2026-08-08",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-08|ried|rapid_vienna",
+      "date": "2026-08-08",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-09|saarbrucken|rot_weiss_essen",
+      "date": "2026-08-09",
+      "score": "5-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-09|aluminij_kidricevo|nafta_1903_lendava",
+      "date": "2026-08-09",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-09|jagiellonia_bialystok|widzew_lodz",
+      "date": "2026-08-09",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-15|portsmouth|qpr",
+      "date": "2026-08-15",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-15|watford|southampton",
+      "date": "2026-08-15",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-15|cadiz|celta_de_vigo_ii",
+      "date": "2026-08-15",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-17|arsenal|man_city",
+      "date": "2026-08-17",
+      "score": "3-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-17|jahn_regensburg|saarbrucken",
+      "date": "2026-08-17",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-17|burgos|cordoba",
+      "date": "2026-08-17",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-22|ipswich|sunderland",
+      "date": "2026-08-22",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-22|nice|lorient",
+      "date": "2026-08-22",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-22|valencia|celta_vigo",
+      "date": "2026-08-22",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-22|ifk_goteborg|if_elfsborg",
+      "date": "2026-08-22",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-23|toulouse|lyon",
+      "date": "2026-08-23",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-23|teplice|zbrojovka_brno",
+      "date": "2026-08-23",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-23|cfr_1907_cluj|fotbal_club_fcsb",
+      "date": "2026-08-23",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-26|brann|paok",
+      "date": "2026-08-26",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-26|thun|kks_lech_poznan",
+      "date": "2026-08-26",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-29|union_berlin|eintracht_frankfurt",
+      "date": "2026-08-29",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-29|sevilla|atletico_madrid",
+      "date": "2026-08-29",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-29|la_coruna|valencia",
+      "date": "2026-08-29",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-29|nordsjaelland|brondby",
+      "date": "2026-08-29",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-30|sunderland|fulham",
+      "date": "2026-08-30",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-08-30|derry_city|shamrock_rovers",
+      "date": "2026-08-30",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-08-30|celta_vigo|athletic_bilbao",
+      "date": "2026-08-30",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-02|sivasspor|mardin_1969",
+      "date": "2026-09-02",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-02|santos|se_palmeiras",
+      "date": "2026-09-02",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-05|fulham|crystal_palace",
+      "date": "2026-09-05",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-05|parma|monza",
+      "date": "2026-09-05",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-05|espanyol|sevilla",
+      "date": "2026-09-05",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-05|troyes|strasbourg",
+      "date": "2026-09-05",
+      "score": "2-6",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-06|parma|monza",
+      "date": "2026-09-06",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-06|hamburger_sv|mainz",
+      "date": "2026-09-06",
+      "score": "0-5",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-09|levski_sofia|cska_sofia",
+      "date": "2026-09-09",
+      "score": "2-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-09|slavia_praha|lens",
+      "date": "2026-09-09",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-09|hjk_helsinki|inter_turku",
+      "date": "2026-09-09",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-12|nacional|alverca",
+      "date": "2026-09-12",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-12|lorient|toulouse",
+      "date": "2026-09-12",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-12|aston_villa|nottingham_forest",
+      "date": "2026-09-12",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-13|lazio|milan",
+      "date": "2026-09-13",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-13|randers|odense_boldklub",
+      "date": "2026-09-13",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-13|getafe|la_coruna",
+      "date": "2026-09-13",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-16|anderlecht|lyon",
+      "date": "2026-09-16",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-16|coventry|aston_villa",
+      "date": "2026-09-16",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-16|espanyol|elche",
+      "date": "2026-09-16",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-19|stuttgart|dortmund",
+      "date": "2026-09-19",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-19|auxerre|stade_brestois_29",
+      "date": "2026-09-19",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-19|angers|troyes",
+      "date": "2026-09-19",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-19|schalke|elversberg",
+      "date": "2026-09-19",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-20|parma|genoa",
+      "date": "2026-09-20",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-20|schalke|elversberg",
+      "date": "2026-09-20",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-09-26|ceuta|real_sociedad_ii",
+      "date": "2026-09-26",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-26|england|spain",
+      "date": "2026-09-26",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-26|israel|rep_of_ireland",
+      "date": "2026-09-26",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-26|seattle_sounders|minnesota_united",
+      "date": "2026-09-26",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-26|oviedo|sporting_gijon",
+      "date": "2026-09-26",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-27|roda_jc_kerkrade|waalwijk",
+      "date": "2026-09-27",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-27|dallas|los_angeles",
+      "date": "2026-09-27",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-09-27|norway|portugal",
+      "date": "2026-09-27",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-03|oss|mvv_maastricht",
+      "date": "2026-10-03",
+      "score": "4-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-03|newells_old_boys|lanus",
+      "date": "2026-10-03",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-03|greece|germany",
+      "date": "2026-10-03",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-04|crewe_alexandra|bristol_rovers",
+      "date": "2026-10-04",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-04|fleury_91|sm_caen",
+      "date": "2026-10-04",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-04|real_sociedad_san_sebastian_b|granada",
+      "date": "2026-10-04",
+      "score": "2-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-10-10|bolton|stoke",
+      "date": "2026-10-10",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-10-10|como|roma",
+      "date": "2026-10-10",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-10|liverpool|man_city",
+      "date": "2026-10-10",
+      "score": "0-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-11|aston_villa|brentford",
+      "date": "2026-10-11",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-11|catanzaro|mantova",
+      "date": "2026-10-11",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-10-11|midtjylland|copenhagen",
+      "date": "2026-10-11",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-17|newcastle|aston_villa",
+      "date": "2026-10-17",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-10-17|wolfsberger_ac|wsg_wattens",
+      "date": "2026-10-17",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-17|celta_vigo|alaves",
+      "date": "2026-10-17",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-18|minnesota_united|saint_louis_city_sc",
+      "date": "2026-10-18",
+      "score": "3-2",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-18|zaglebie_lubin|jagiellonia_bialystok",
+      "date": "2026-10-18",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-18|uta_arad|cfr_1907_cluj",
+      "date": "2026-10-18",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-24|rubin_kazan|krylia_sovetov",
+      "date": "2026-10-24",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-24|lens|paris_fc",
+      "date": "2026-10-24",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-10-24|genoa|venezia",
+      "date": "2026-10-24",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-25|coventry|fulham",
+      "date": "2026-10-25",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-25|celta_vigo|betis",
+      "date": "2026-10-25",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-10-25|legia_warszawa|kks_lech_poznan",
+      "date": "2026-10-25",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-30|brentford|nottingham_forest",
+      "date": "2026-10-30",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-30|eibar|almeria",
+      "date": "2026-10-30",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-30|eldense|granada",
+      "date": "2026-10-30",
+      "score": "0-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-10-30|tenerife|andorra",
+      "date": "2026-10-30",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-02|ss_arezzo|ascoli",
+      "date": "2026-11-02",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-02|liverpool|arsenal",
+      "date": "2026-11-02",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-07|fulham|newcastle",
+      "date": "2026-11-07",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-11-07|excelsior|go_ahead_eagles",
+      "date": "2026-11-07",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-11-07|rennes|lille",
+      "date": "2026-11-07",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-07|fiorentina|juventus",
+      "date": "2026-11-07",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-08|ifk_goteborg|malmo_ff",
+      "date": "2026-11-08",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-08|carrarese|sampdoria_genoa",
+      "date": "2026-11-08",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-08|l_r_vicenza|cremonese",
+      "date": "2026-11-08",
+      "score": "1-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-14|hartlepool|wealdstone",
+      "date": "2026-11-14",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-14|northern_ireland|ukraine",
+      "date": "2026-11-14",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-15|wimbledon|blackpool",
+      "date": "2026-11-15",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-15|east_fife|peterhead",
+      "date": "2026-11-15",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-15|armenio|italiano",
+      "date": "2026-11-15",
+      "score": "1-0",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-21|bournemouth|nottingham_forest",
+      "date": "2026-11-21",
+      "score": "2-0",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-11-21|rayo_vallecano|valencia",
+      "date": "2026-11-21",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-11-21|karlsruher_sc|osnabruck",
+      "date": "2026-11-21",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-21|lorient|rennes",
+      "date": "2026-11-21",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-22|horsens|silkeborg_if",
+      "date": "2026-11-22",
+      "score": "3-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-22|kfum_oslo|brann",
+      "date": "2026-11-22",
+      "score": "3-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-28|manchester_united|brentford",
+      "date": "2026-11-28",
+      "score": "0-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-28|le_havre|strasbourg",
+      "date": "2026-11-28",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-11-28|freiburg|leipzig",
+      "date": "2026-11-28",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-28|lyon|monaco",
+      "date": "2026-11-28",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-29|fulham|bournemouth",
+      "date": "2026-11-29",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-11-29|start|sarpsborg_08",
+      "date": "2026-11-29",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-11-29|lyon|monaco",
+      "date": "2026-11-29",
+      "score": "1-3",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-12-05|eintracht_frankfurt|werder_bremen",
+      "date": "2026-12-05",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-12-05|hannover|hertha",
+      "date": "2026-12-05",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-12-05|tottenham|arsenal",
+      "date": "2026-12-05",
+      "score": "1-1",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-08|nottingham_forest|brighton",
+      "date": "2026-12-08",
+      "score": "0-0",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-08|kfum_oslo|fredrikstad_fk",
+      "date": "2026-12-08",
+      "score": "2-1",
+      "result": "home",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-08|hamkam|sandefjord_fotball",
+      "date": "2026-12-08",
+      "score": "3-3",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-12|nice|lens",
+      "date": "2026-12-12",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": true
+    },
+    {
+      "key": "2026-12-12|sunderland|nottingham_forest",
+      "date": "2026-12-12",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-12|cordoba|castellon",
+      "date": "2026-12-12",
+      "score": "1-4",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-13|nice|lens",
+      "date": "2026-12-13",
+      "score": "1-2",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-13|casa_pia|nacional_da_madeira",
+      "date": "2026-12-13",
+      "score": "0-1",
+      "result": "away",
+      "hasMarket": false
+    },
+    {
+      "key": "2026-12-13|gent|st_truidense_vv",
+      "date": "2026-12-13",
+      "score": "2-2",
+      "result": "draw",
+      "hasMarket": false
+    }
+  ]
+}
