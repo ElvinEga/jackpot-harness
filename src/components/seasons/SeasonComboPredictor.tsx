@@ -21,7 +21,6 @@ import { useUpcomingFixtures } from "../../hooks/useSeasonMatches";
 import { fixtureKey, predictFixtureCombos } from "../../lib/seasonsCombos";
 import {
   AVAILABLE_COMPETITIONS,
-  competitionForDivision,
   getCompetitionFlag,
 } from "../../lib/seasonsData";
 import type { ComboFamily, ComboQuote, SeasonMatch } from "../../lib/seasonTypes";
@@ -92,7 +91,6 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
   onCompetitionChange,
   onPredictMatchup,
 }) => {
-  const { data: card = [], isLoading, error } = useUpcomingFixtures();
   const [selectedKey, setSelectedKey] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [pickedDate, setPickedDate] = useState("");
@@ -100,6 +98,10 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
   const currentComp = useMemo(
     () => AVAILABLE_COMPETITIONS.find((c) => c.id === competition) ?? AVAILABLE_COMPETITIONS[0],
     [competition]
+  );
+  const { data: card = [], isLoading, error, refetch } = useUpcomingFixtures(
+    currentComp.division,
+    matches
   );
 
   const leagueFixtures = useMemo(
@@ -111,9 +113,7 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
     [leagueFixtures]
   );
 
-  // The card is a rolling window and can open on a day that has already gone
-  // by, so the default is the first day still to come — but every date on the
-  // card stays reachable from the picker.
+  // The schedule contains upcoming fixtures only.
   const today = new Date().toISOString().slice(0, 10);
   const activeDate =
     (dates.includes(pickedDate) && pickedDate) ||
@@ -144,15 +144,6 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
     [board]
   );
 
-  const leaguesWithFixtures = useMemo(() => {
-    const seen: string[] = [];
-    for (const fixture of card) {
-      const comp = competitionForDivision(fixture.division);
-      if (comp && !seen.includes(comp.name)) seen.push(comp.name);
-    }
-    return seen;
-  }, [card]);
-
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-center">
@@ -170,6 +161,9 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
         <p className="text-xs text-muted-foreground mt-1">
           {error instanceof Error ? error.message : "Network error"}
         </p>
+        <button className="mt-3 text-xs underline" onClick={() => refetch()}>
+          Try again
+        </button>
       </div>
     );
   }
@@ -178,12 +172,10 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
     return (
       <div className="flex flex-col items-center justify-center gap-3 p-12 text-center">
         <h3 className="text-sm font-bold text-foreground">
-          No {currentComp.name} fixtures in the upcoming card
+          No upcoming {currentComp.name} fixtures this week
         </h3>
         <p className="text-xs text-muted-foreground max-w-md">
-          {leaguesWithFixtures.length
-            ? `Fixtures on the card: ${leaguesWithFixtures.join(", ")}.`
-            : "The card is empty — it holds the next few days only, so an international break clears it."}
+          The schedule covers the next seven days. There may be a break between matches.
         </p>
         <SearchableSelect
           size="sm"
@@ -213,7 +205,7 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             {leagueFixtures.length} fixtures on the card, {dayLabel(dates[0])} to{" "}
-            {dayLabel(dates[dates.length - 1])} · football-data.co.uk fixtures.csv
+            {dayLabel(dates[dates.length - 1])} · ESPN and Football Data
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -297,6 +289,7 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
                 <div className="text-right shrink-0">
                   <span className="block text-[11px] text-muted-foreground tabular-nums">
                     {dayLabel(selected.fixture.date)} · {selected.fixture.kickoff_time}
+                    {selected.fixture.source === "espn" ? " UTC" : ""}
                   </span>
                   {onPredictMatchup ? (
                     <Button
@@ -317,9 +310,10 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
               <p className="text-[11px] text-muted-foreground mt-3 tabular-nums">
                 {selected.lambdaHome} + {selected.lambdaAway} expected goals, split{" "}
                 {Math.round(selected.firstHalfShare * 100)} / {100 - Math.round(selected.firstHalfShare * 100)}{" "}
-                between the halves from this league's own history · prices{" "}
-                {selected.fixture.odds.home ?? "—"} / {selected.fixture.odds.draw ?? "—"} /{" "}
-                {selected.fixture.odds.away ?? "—"}
+                between the halves from this league's own history ·{" "}
+                {selected.fixture.source === "espn"
+                  ? "ESPN schedule, market prices unavailable"
+                  : `prices ${selected.fixture.odds.home ?? "—"} / ${selected.fixture.odds.draw ?? "—"} / ${selected.fixture.odds.away ?? "—"}`}
               </p>
             </div>
 
