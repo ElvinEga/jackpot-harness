@@ -35,21 +35,15 @@ export const SeasonBacktestView: React.FC<SeasonBacktestViewProps> = ({ allMatch
     return Array.from(set).sort();
   }, [allMatches]);
 
-  const [selectedTrain, setSelectedTrain] = useState<string[]>([
-    "2021-2022",
-    "2022-2023",
-    "2023-2024",
-  ]);
-  const [selectedTest, setSelectedTest] = useState<string>("2024-2025");
+  const [selectedTest, setSelectedTest] = useState(() => availableSeasons.slice(-1)[0] ?? "");
+  const [selectedTrain, setSelectedTrain] = useState<string[]>(() =>
+    availableSeasons.filter((s) => s < selectedTest).slice(-3)
+  );
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState<BacktestSummary | null>(() => {
-    // Run an initial default simulation on 2024-2025 using prior 3 seasons
-    if (allMatches.length > 0) {
-      return runSeasonBacktest(
-        allMatches,
-        ["2021-2022", "2022-2023", "2023-2024"],
-        "2024-2025"
-      );
+    // Evaluate the latest season using the preceding three seasons.
+    if (selectedTest && selectedTrain.length) {
+      return runSeasonBacktest(allMatches, selectedTrain, selectedTest);
     }
     return null;
   });
@@ -90,7 +84,7 @@ export const SeasonBacktestView: React.FC<SeasonBacktestViewProps> = ({ allMatch
               <span className="text-[11px] text-muted-foreground font-medium shrink-0">Training Baseline:</span>
               {availableSeasons.map((s) => {
                 const isSelected = selectedTrain.includes(s);
-                const isCurrentTest = selectedTest === s;
+                const isCurrentTest = s >= selectedTest;
                 return (
                   <button
                     key={s}
@@ -117,7 +111,7 @@ export const SeasonBacktestView: React.FC<SeasonBacktestViewProps> = ({ allMatch
                 onChange={(e) => {
                   const newTest = e.target.value;
                   setSelectedTest(newTest);
-                  setSelectedTrain((prev) => prev.filter((s) => s !== newTest));
+                  setSelectedTrain((prev) => prev.filter((s) => s < newTest));
                 }}
                 className="text-xs font-semibold h-7.5 w-36"
               >
