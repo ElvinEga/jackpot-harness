@@ -53980,5 +53980,185 @@
     "score": "0-0",
     "odds": 3.15,
     "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Fulham",
+    "away_team": "Brentford",
+    "league": "England – Premier League",
+    "score": "0-2",
+    "odds": 1.4,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Ipswich",
+    "away_team": "Newcastle",
+    "league": "England – Premier League",
+    "score": "0-3",
+    "odds": 2.05,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Lecce",
+    "away_team": "Sassuolo",
+    "league": "Italy – Serie A",
+    "score": "0-1",
+    "odds": 2.6,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Borussia Mönchengladbach",
+    "away_team": "Eintracht Frankfurt",
+    "league": "Germany – Bundesliga",
+    "score": "2-2",
+    "odds": 2.2,
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Metz",
+    "away_team": "Reims",
+    "league": "France – Ligue 2",
+    "score": "1-2",
+    "odds": 1.49,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Nice",
+    "away_team": "Lens",
+    "league": "France – Ligue 1",
+    "score": "1-2",
+    "odds": 2.4,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Lazio",
+    "away_team": "AS Roma",
+    "league": "Italy – Serie A",
+    "score": "2-1",
+    "odds": 2.05,
+    "result": "home"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Crystal Palace",
+    "away_team": "Manchester United",
+    "league": "England – Premier League",
+    "score": "2-1",
+    "odds": 2.1,
+    "result": "home"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "VfL Osnabrück",
+    "away_team": "FC St. Pauli",
+    "league": "Germany – 2. Bundesliga",
+    "score": "0-0",
+    "odds": 2.0,
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "VfL Bochum",
+    "away_team": "1. FC Heidenheim",
+    "league": "Germany – 2. Bundesliga",
+    "score": "4-2",
+    "odds": 2.2,
+    "result": "home"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Lorient",
+    "away_team": "Lille",
+    "league": "France – Ligue 1",
+    "score": "2-0",
+    "odds": 2.48,
+    "result": "home"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Sunderland",
+    "away_team": "Nottingham Forest",
+    "league": "England – Premier League",
+    "score": "2-2",
+    "odds": 2.46,
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "FSV Mainz 05",
+    "away_team": "SC Freiburg",
+    "league": "Germany – Bundesliga",
+    "score": "1-4",
+    "odds": 2.85,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Deportivo La Coruna",
+    "away_team": "Athletic Club",
+    "league": "Spain – La Liga",
+    "score": "1-1",
+    "odds": 2.28,
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Granada CF",
+    "away_team": "Girona",
+    "league": "Spain – Segunda División",
+    "score": "0-0",
+    "odds": 1.57,
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Casa Pia",
+    "away_team": "Nacional",
+    "league": "Portugal – Primeira Liga",
+    "score": "0-1",
+    "odds": 1.63,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Rennes",
+    "away_team": "Monaco",
+    "league": "France – Ligue 1",
+    "score": "4-2",
+    "odds": 1.45,
+    "result": "home"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Cordoba",
+    "away_team": "Castellón",
+    "league": "Spain – Segunda División",
+    "score": "1-4",
+    "odds": 2.26,
+    "result": "away"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Napoli",
+    "away_team": "AC Milan",
+    "league": "Italy – Serie A",
+    "score": "1-1",
+    "odds": 1.6,
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-12",
+    "home_team": "Lyon",
+    "away_team": "Marseille",
+    "league": "France – Ligue 1",
+    "score": "1-2",
+    "odds": 2.1,
+    "result": "away"
   }
 ]
