@@ -1,284 +1,214 @@
 import type { Match, MatchPrediction, ScoreProbability, PositionStat } from "./types";
-import { computeTeamH2H, computeTeamForm } from "./teams";
+type OutcomeProbabilities = {home: number; draw: number; away: number};
+import { canonicalTeam as canonicalId } from "./teamRegistry";
 
-// Standard Poisson distribution PMF: P(k; λ) = (λ^k * e^-λ) / k!
-function factorial(n: number): number {
-  if (n <= 1) return 1;
-  let res = 1;
-  for (let i = 2; i <= n; i++) res *= i;
-  return res;
+const clubIds = new Map<string, string>();
+function canonicalTeam(name: string): string {
+  let id = clubIds.get(name);
+  if (id === undefined) { id = canonicalId(name); clubIds.set(name, id); }
+  return id;
 }
+
+type Outcome = "home" | "draw" | "away";
+type Distribution = Record<Outcome, number>;
+// Selected on the 2025 chronological tuning set; validated separately on 2026.
+const MARKET_WEIGHT = 0.8;
+const outcomes: Outcome[] = ["home", "draw", "away"];
+const round = (n: number) => Number(n.toFixed(2));
+const winner = (p: Distribution): Outcome => outcomes.reduce((a, b) => p[b] > p[a] ? b : a);
+const outcome = (h: number, a: number): Outcome => h > a ? "home" : h < a ? "away" : "draw";
 
 export function poissonProbability(k: number, lambda: number): number {
   if (lambda <= 0) return k === 0 ? 1 : 0;
-  return (Math.pow(lambda, k) * Math.exp(-lambda)) / factorial(k);
+  let p = Math.exp(-lambda);
+  for (let i = 1; i <= k; i++) p *= lambda / i;
+  return p;
 }
 
-export function calculateScoreProbabilities(
-  expectedHomeGoals: number,
-  expectedAwayGoals: number,
-  maxGoals = 5
-): {
-  scores: ScoreProbability[];
-  homeProb: number;
-  drawProb: number;
-  awayProb: number;
-} {
+export function calculateScoreProbabilities(expectedHomeGoals: number, expectedAwayGoals: number, maxGoals = 12) {
   const scores: ScoreProbability[] = [];
-  let homeSum = 0;
-  let drawSum = 0;
-  let awaySum = 0;
-  let totalSum = 0;
-
+  const sums: Distribution = { home: 0, draw: 0, away: 0 };
+  let total = 0;
   for (let h = 0; h <= maxGoals; h++) {
-    const pHome = poissonProbability(h, expectedHomeGoals);
     for (let a = 0; a <= maxGoals; a++) {
-      const pAway = poissonProbability(a, expectedAwayGoals);
-      const prob = pHome * pAway;
-      totalSum += prob;
-
-      scores.push({
-        score: `${h}-${a}`,
-        homeGoals: h,
-        awayGoals: a,
-        probability: prob,
-      });
-
-      if (h > a) homeSum += prob;
-      else if (h === a) drawSum += prob;
-      else awaySum += prob;
+      const probability = poissonProbability(h, expectedHomeGoals) * poissonProbability(a, expectedAwayGoals);
+      scores.push({ score: `${h}-${a}`, homeGoals: h, awayGoals: a, probability });
+      sums[outcome(h, a)] += probability;
+      total += probability;
     }
   }
-
-  // Normalize probabilities so they sum to 100%
-  const normScores = scores
-    .map((s) => ({
-      ...s,
-      probability: Number(((s.probability / totalSum) * 100).toFixed(1)),
-    }))
-    .sort((a, b) => b.probability - a.probability);
-
-  return {
-    scores: normScores,
-    homeProb: Number(((homeSum / totalSum) * 100).toFixed(1)),
-    drawProb: Number(((drawSum / totalSum) * 100).toFixed(1)),
-    awayProb: Number(((awaySum / totalSum) * 100).toFixed(1)),
-  };
+  // Preserve precision until display: rounding cells first can change their ranking.
+  for (const s of scores) s.probability = 100 * s.probability / total;
+  scores.sort((a, b) => b.probability - a.probability);
+  return { scores, homeProb: sums.home / total * 100, drawProb: sums.draw / total * 100, awayProb: sums.away / total * 100 };
 }
 
-export function predictMatch(
-  matches: Match[],
-  homeTeam: string,
-  awayTeam: string,
-  position = 1,
-  positionStats?: PositionStat[],
-  fixtureMeta?: {
-    odds?: { home?: number; draw?: number; away?: number };
-    tournament?: string;
-    country?: string;
-    kickOffTime?: string;
-  }
-): MatchPrediction {
-  const h2h = computeTeamH2H(matches, homeTeam, awayTeam);
-  const homeForm = computeTeamForm(matches, homeTeam);
-  const awayForm = computeTeamForm(matches, awayTeam);
+// Cache immutable React inputs, not individual predictions. Cross-product extracts
+// are evidence of the same fixture, rather than additional observations.
+const historyCache = new WeakMap<Match[], Match[]>();
+function cleanHistory(matches: Match[]): Match[] {
+  const cached = historyCache.get(matches);
+  if (cached) return cached;
+  const seen = new Set<string>();
+  const history = matches.filter(m => {
+    if (!m.date || !m.home_team || !m.away_team || !outcomes.includes(m.result as Outcome)) return false;
+    const key = `${m.date}|${canonicalTeam(m.home_team)}|${canonicalTeam(m.away_team)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).sort((a, b) => b.date!.localeCompare(a.date!));
+  historyCache.set(matches, history);
+  return history;
+}
 
-  const posStat = positionStats?.find((p) => p.position === position);
+const hasGoals = (m: Match) => Number.isFinite(m.home_goals) && Number.isFinite(m.away_goals)
+  && m.home_goals! >= 0 && m.away_goals! >= 0;
 
-  // Baselines across the entire dataset
-  const baselineHomeGoals = 1.35;
-  const baselineAwayGoals = 1.05;
-
-  // Attack & defense adjustments
-  const homeAttack = homeForm.matchesCount >= 3 ? Math.max(0.6, Math.min(2.0, homeForm.avgGF / baselineHomeGoals)) : 1.0;
-  const homeDefense = homeForm.matchesCount >= 3 ? Math.max(0.6, Math.min(2.0, homeForm.avgGA / baselineAwayGoals)) : 1.0;
-  const awayAttack = awayForm.matchesCount >= 3 ? Math.max(0.6, Math.min(2.0, awayForm.avgGF / baselineAwayGoals)) : 1.0;
-  const awayDefense = awayForm.matchesCount >= 3 ? Math.max(0.6, Math.min(2.0, awayForm.avgGA / baselineHomeGoals)) : 1.0;
-
-  // Expected goals
-  let expectedHomeGoals = Number((baselineHomeGoals * homeAttack * awayDefense).toFixed(2));
-  let expectedAwayGoals = Number((baselineAwayGoals * awayAttack * homeDefense).toFixed(2));
-
-  // Fine-tune with position goal tendency if available
-  if (posStat && posStat.avgGoals > 0) {
-    const posRatio = posStat.avgGoals / (baselineHomeGoals + baselineAwayGoals);
-    expectedHomeGoals = Number(Math.max(0.4, Math.min(3.5, expectedHomeGoals * posRatio)).toFixed(2));
-    expectedAwayGoals = Number(Math.max(0.3, Math.min(3.2, expectedAwayGoals * posRatio)).toFixed(2));
-  }
-
-  // Calculate Poisson score probabilities
-  const poisson = calculateScoreProbabilities(expectedHomeGoals, expectedAwayGoals);
-
-  // Multi-signal probability synthesis
-  // Signals:
-  // 1. Position historical 1X2 (Weight: 20%)
-  // 2. Head-to-Head (Weight: 25% if >= 1 match, else 0%)
-  // 3. Team Form (Weight: Home 25%, Away 20%)
-  // 4. Poisson Score Modeling (Weight: 10% or more)
+export function evaluateMatch(
+  matches: Match[], homeTeam: string, awayTeam: string, position = 1, positionStats?: PositionStat[],
+  fixtureMeta?: { odds?: { home?: number; draw?: number; away?: number }; tournament?: string; country?: string; kickOffTime?: string }
+) {
+  const cutoff = fixtureMeta?.kickOffTime && /^\d{4}-\d{2}-\d{2}/.test(fixtureMeta.kickOffTime) && Number.isFinite(Date.parse(fixtureMeta.kickOffTime))
+    ? fixtureMeta.kickOffTime.slice(0, 10) : undefined;
+  // Jackpot ticket dates can differ from kickoff by a day. Exclude the two
+  // preceding dates as well as target-day results to avoid observing the target.
+  const trainingCutoff = cutoff ? new Date(Date.parse(cutoff) - 2 * 86400000).toISOString().slice(0, 10) : undefined;
+  const history = cleanHistory(matches).filter(m => !trainingCutoff || m.date! < trainingCutoff);
+  const homeId = canonicalTeam(homeTeam);
+  const awayId = canonicalTeam(awayTeam);
+  const isTeam = (m: Match, id: string) => canonicalTeam(m.home_team) === id || canonicalTeam(m.away_team) === id;
+  const homeHistory = history.filter(m => isTeam(m, homeId));
+  const awayHistory = history.filter(m => isTeam(m, awayId));
+  const h2h = homeHistory.filter(m => isTeam(m, awayId)).slice(0, 10);
   const signals: MatchPrediction["signals"] = [];
 
-  let homeScore = 0;
-  let drawScore = 0;
-  let awayScore = 0;
-  let totalWeights = 0;
+  // A competition's goal environment is more informative than a fixed 2.4-goal
+  // prior. Sparse competitions borrow strength from the wider dataset.
+  const scored = history.filter(hasGoals);
+  const avg = (rows: Match[], home: boolean, prior: number, strength: number) =>
+    (rows.reduce((s, m) => s + (home ? m.home_goals! : m.away_goals!), 0) + prior * strength) / (rows.length + strength);
+  const globalHome = avg(scored, true, 1.35, 30);
+  const globalAway = avg(scored, false, 1.1, 30);
+  const league = homeHistory.find(m => m.league && awayHistory.some(a => a.league === m.league))?.league;
+  const leagueRows = league ? scored.filter(m => m.league === league) : [];
+  const baseHome = avg(leagueRows, true, globalHome, 40);
+  const baseAway = avg(leagueRows, false, globalAway, 40);
+  const reference = Date.parse(cutoff || history[0]?.date || '2000-01-01');
 
-  // Signal 1: Position History
-  if (posStat && posStat.totalMatches >= 10) {
-    const w = 0.20;
-    homeScore += (posStat.homeWinPct / 100) * w;
-    drawScore += (posStat.drawPct / 100) * w;
-    awayScore += (posStat.awayWinPct / 100) * w;
-    totalWeights += w;
-
-    const highest = Math.max(posStat.homeWinPct, posStat.drawPct, posStat.awayWinPct);
-    const posImpact = highest === posStat.homeWinPct ? "home" : highest === posStat.drawPct ? "draw" : "away";
-    signals.push({
-      label: `Position #${position} Pattern`,
-      detail: `Historical: Home ${posStat.homeWinPct}%, Draw ${posStat.drawPct}%, Away ${posStat.awayWinPct}% across ${posStat.totalMatches} jackpots.`,
-      impact: posImpact,
-    });
+  function strength(rows: Match[], id: string, venue: boolean) {
+    let weight = 0, attack = 0, defense = 0;
+    for (const m of rows.filter(hasGoals).slice(0, 20)) {
+      const home = canonicalTeam(m.home_team) === id;
+      const days = Math.max(0, (reference - Date.parse(m.date!)) / 86400000);
+      const w = Math.pow(0.5, days / 180) * (home === venue ? 1 : 0.4);
+      weight += w;
+      attack += w * (home ? m.home_goals! / baseHome : m.away_goals! / baseAway);
+      defense += w * (home ? m.away_goals! / baseAway : m.home_goals! / baseHome);
+    }
+    // Eight equivalent games of prior prevent a short run or missing goal counts
+    // from making a team look unbeatable or unable to score.
+    return { attack: (attack + 8) / (weight + 8), defense: (defense + 8) / (weight + 8), weight };
   }
-
-  // Signal 2: Head-to-Head
-  if (h2h.totalMatches >= 1) {
-    const w = 0.30;
-    const h2hHomePct = (h2h.teamAWins / h2h.totalMatches);
-    const h2hDrawPct = (h2h.draws / h2h.totalMatches);
-    const h2hAwayPct = (h2h.teamBWins / h2h.totalMatches);
-
-    homeScore += h2hHomePct * w;
-    drawScore += h2hDrawPct * w;
-    awayScore += h2hAwayPct * w;
-    totalWeights += w;
-
-    const h2hImpact = h2h.teamAWins > h2h.teamBWins ? "home" : h2h.teamBWins > h2h.teamAWins ? "away" : "draw";
-    signals.push({
-      label: "Head-to-Head Record",
-      detail: `${h2h.totalMatches} previous match${h2h.totalMatches > 1 ? "es" : ""}: ${homeTeam} ${h2h.teamAWins}W, ${h2h.draws}D, ${awayTeam} ${h2h.teamBWins}W.`,
-      impact: h2hImpact,
-    });
-  }
-
-  // Signal 3: Home & Away Form
-  if (homeForm.matchesCount >= 2 || awayForm.matchesCount >= 2) {
-    const wHome = 0.25;
-    const wAway = 0.20;
-
-    // Home team advantage & form
-    const hWinRate = (homeForm.homeMatchesCount > 0 ? homeForm.homeWinRate : homeForm.winRate) / 100;
-    homeScore += hWinRate * wHome;
-    drawScore += 0.27 * wHome;
-    awayScore += (1 - hWinRate - 0.27) * wHome;
-    totalWeights += wHome;
-
-    // Away team form
-    const aWinRate = (awayForm.awayMatchesCount > 0 ? awayForm.awayWinRate : awayForm.winRate) / 100;
-    awayScore += aWinRate * wAway;
-    drawScore += 0.27 * wAway;
-    homeScore += (1 - aWinRate - 0.27) * wAway;
-    totalWeights += wAway;
-
-    signals.push({
-      label: "Recent Form & Goal Threat",
-      detail: `${homeTeam}: ${homeForm.recentResults.slice(0, 5).join("-") || "N/A"} (${homeForm.avgGF} GF/G). ${awayTeam}: ${awayForm.recentResults.slice(0, 5).join("-") || "N/A"} (${awayForm.avgGF} GF/G).`,
-      impact: homeForm.winRate > awayForm.winRate ? "home" : awayForm.winRate > homeForm.winRate ? "away" : "neutral",
-    });
-  }
-
-  // Signal 4: Poisson Goal Model
-  const wPoisson = 0.25;
-  homeScore += (poisson.homeProb / 100) * wPoisson;
-  drawScore += (poisson.drawProb / 100) * wPoisson;
-  awayScore += (poisson.awayProb / 100) * wPoisson;
-  totalWeights += wPoisson;
-
-  signals.push({
-    label: "Poisson Score Model",
-    detail: `Expected goals: ${homeTeam} ${expectedHomeGoals} – ${expectedAwayGoals} ${awayTeam}. Most likely: ${poisson.scores[0]?.score || "1-1"} (${poisson.scores[0]?.probability}%).`,
-    impact: poisson.homeProb > poisson.awayProb ? "home" : "away",
-  });
-
-  // Signal 5: Bookmaker Live Odds (if provided from SportPesa API)
-  if (
-    fixtureMeta?.odds?.home &&
-    fixtureMeta?.odds?.draw &&
-    fixtureMeta?.odds?.away &&
-    fixtureMeta.odds.home > 1 &&
-    fixtureMeta.odds.draw > 1 &&
-    fixtureMeta.odds.away > 1
-  ) {
-    const invHome = 1 / fixtureMeta.odds.home;
-    const invDraw = 1 / fixtureMeta.odds.draw;
-    const invAway = 1 / fixtureMeta.odds.away;
-    const sumInv = invHome + invDraw + invAway;
-
-    const bookmakerHome = invHome / sumInv;
-    const bookmakerDraw = invDraw / sumInv;
-    const bookmakerAway = invAway / sumInv;
-
-    const wOdds = 0.35;
-    homeScore += bookmakerHome * wOdds;
-    drawScore += bookmakerDraw * wOdds;
-    awayScore += bookmakerAway * wOdds;
-    totalWeights += wOdds;
-
-    const topOddsOutcome =
-      bookmakerHome > bookmakerAway && bookmakerHome > bookmakerDraw
-        ? "home"
-        : bookmakerAway > bookmakerHome && bookmakerAway > bookmakerDraw
-        ? "away"
-        : "draw";
-
-    signals.push({
-      label: "SportPesa Live 1X2 Market Odds",
-      detail: `Bookmaker priced: Home ${fixtureMeta.odds.home.toFixed(2)}, Draw ${fixtureMeta.odds.draw.toFixed(2)}, Away ${fixtureMeta.odds.away.toFixed(2)} (Implied: ${(bookmakerHome * 100).toFixed(1)}% / ${(bookmakerDraw * 100).toFixed(1)}% / ${(bookmakerAway * 100).toFixed(1)}%).`,
-      impact: topOddsOutcome,
-    });
-  }
-
-  // Calculate final normalized probabilities
-  const finalHomeProb = Number(((homeScore / totalWeights) * 100).toFixed(1));
-  const finalDrawProb = Number(((drawScore / totalWeights) * 100).toFixed(1));
-  const finalAwayProb = Number(((awayScore / totalWeights) * 100).toFixed(1));
-
-  let predictedResult: "home" | "draw" | "away" = "home";
-  if (finalDrawProb > finalHomeProb && finalDrawProb > finalAwayProb) {
-    predictedResult = "draw";
-  } else if (finalAwayProb > finalHomeProb && finalAwayProb > finalDrawProb) {
-    predictedResult = "away";
-  }
-
-  // Confidence determination
-  const maxProb = Math.max(finalHomeProb, finalDrawProb, finalAwayProb);
-  const secondProb = [finalHomeProb, finalDrawProb, finalAwayProb].sort((a, b) => b - a)[1];
-  const margin = maxProb - secondProb;
-
-  let confidence: "High" | "Medium" | "Low" = "Low";
-  if (margin >= 18 && (h2h.totalMatches >= 2 || homeForm.matchesCount >= 5 || fixtureMeta?.odds?.home)) {
-    confidence = "High";
-  } else if (margin >= 9) {
-    confidence = "Medium";
-  }
-
-  return {
-    position,
-    homeTeam,
-    awayTeam,
-    homeProb: finalHomeProb,
-    drawProb: finalDrawProb,
-    awayProb: finalAwayProb,
-    predictedResult,
-    confidence,
-    expectedHomeGoals,
-    expectedAwayGoals,
-    totalExpectedGoals: Number((expectedHomeGoals + expectedAwayGoals).toFixed(2)),
-    mostLikelyScores: poisson.scores.slice(0, 5),
-    h2hMatchesCount: h2h.totalMatches,
-    positionSampleSize: posStat ? posStat.totalMatches : 0,
-    signals,
-    bookmakerOdds: fixtureMeta?.odds,
-    tournament: fixtureMeta?.tournament,
-    country: fixtureMeta?.country,
-    kickOffTime: fixtureMeta?.kickOffTime,
+  const h = strength(homeHistory, homeId, true);
+  const a = strength(awayHistory, awayId, false);
+  const lambdaHome = Math.max(0.2, Math.min(4.5, baseHome * h.attack * a.defense));
+  const lambdaAway = Math.max(0.2, Math.min(4.5, baseAway * a.attack * h.defense));
+  const poisson = calculateScoreProbabilities(lambdaHome, lambdaAway);
+  const probs: Distribution = {home: poisson.homeProb / 100, draw: poisson.drawProb / 100, away: poisson.awayProb / 100};
+  const evidence: {goal: OutcomeProbabilities; form: OutcomeProbabilities;
+    h2h?: OutcomeProbabilities; market?: OutcomeProbabilities; lambdaHome: number; lambdaAway: number} = {
+    goal: {...probs}, form: {...probs}, lambdaHome, lambdaAway,
   };
+  const blend = (other: Distribution, w: number) => {
+    for (const o of outcomes) probs[o] = probs[o] * (1 - w) + other[o] * w;
+  };
+  signals.push({label: "Recent Venue & Goal Form", detail: `Recency-weighted attack and defence, with sparse samples shrunk towards ${league || 'historical'} averages. ${homeTeam}: ${homeHistory.slice(0, 20).length} recent games; ${awayTeam}: ${awayHistory.slice(0, 20).length}.`, impact: winner(probs)});
+
+  // Venue-specific W/D/L evidence complements goals without inventing a
+  // fixed draw rate or allowing negative losing probabilities.
+  function formDistribution(rows: Match[], id: string, venue: boolean): Distribution {
+    const counts: Distribution = {home: probs.home * 8, draw: probs.draw * 8, away: probs.away * 8};
+    let total = 8;
+    for (const m of rows.slice(0, 20)) {
+      const home = canonicalTeam(m.home_team) === id;
+      const days = Math.max(0, (reference - Date.parse(m.date!)) / 86400000);
+      const w = Math.pow(0.5, days / 180) * (home === venue ? 1 : 0.4);
+      const won = m.result === (home ? 'home' : 'away');
+      const result = m.result === 'draw' ? 'draw' : won === venue ? 'home' : 'away';
+      counts[result] += w;
+      total += w;
+    }
+    return {home: counts.home / total, draw: counts.draw / total, away: counts.away / total};
+  }
+  const homeForm = formDistribution(homeHistory, homeId, true);
+  const awayForm = formDistribution(awayHistory, awayId, false);
+  evidence.form = {home: (homeForm.home + awayForm.home) / 2, draw: (homeForm.draw + awayForm.draw) / 2,
+    away: (homeForm.away + awayForm.away) / 2};
+  // W/D/L form remains diagnostic: it adds no independent signal beyond the
+  // venue attack/defence model on the 2025 validation set.
+
+  // H2H is supporting evidence; a single old meeting must not carry 30% weight.
+  if (h2h.length) {
+    const record: Distribution = {home: 0, draw: 0, away: 0};
+    for (const m of h2h) {
+      const result = m.result as Outcome;
+      record[result === 'draw' ? 'draw' : (canonicalTeam(m.home_team) === homeId ? result : result === 'home' ? 'away' : 'home')]++;
+    }
+    const shrunk = Object.fromEntries(outcomes.map(o => [o, (record[o] + 8 * probs[o]) / (h2h.length + 8)])) as Distribution;
+    evidence.h2h = Object.fromEntries(outcomes.map(o => [o, (record[o] + 2 * evidence.goal[o]) / (h2h.length + 2)])) as Distribution;
+    // H2H is shown as context; the 2025 winner/score gate rejected its weight.
+    signals.push({label: "Head-to-Head Record (Context)", detail: `${h2h.length} previous meetings: ${record.home} home-team wins, ${record.draw} draws, ${record.away} away-team wins. Shown as context; not separately weighted in the prediction.`, impact: winner(shrunk)});
+  }
+
+  // Supplied position aggregates may contain the target or later results. For
+  // dated fixtures derive the pattern only from the eligible history instead.
+  let pos = positionStats?.find(p => p.position === position);
+  if (cutoff && positionStats?.length) {
+    const rows = history.filter(m => m.position === position);
+    const n = rows.length;
+    pos = n ? { totalMatches: n, homeWinPct: rows.filter(m => m.result === 'home').length / n * 100,
+      drawPct: rows.filter(m => m.result === 'draw').length / n * 100,
+      awayWinPct: rows.filter(m => m.result === 'away').length / n * 100 } as PositionStat : undefined;
+  }
+  if (pos && pos.totalMatches >= 10) {
+    const pattern = {home: pos.homeWinPct / 100, draw: pos.drawPct / 100, away: pos.awayWinPct / 100};
+    // Position is descriptive context for named fixtures, not team strength.
+    signals.push({label: `Position #${position} Pattern`, detail: `${pos.totalMatches} historical matches; position is shown as context and does not alter the team-based pick.`, impact: winner(pattern)});
+  }
+
+  const odds = fixtureMeta?.odds;
+  const validOdds = odds && [odds.home, odds.draw, odds.away].every(v => typeof v === 'number' && Number.isFinite(v) && v > 1);
+  if (validOdds) {
+    const total = 1 / odds.home! + 1 / odds.draw! + 1 / odds.away!;
+    const market = {home: 1 / odds.home! / total, draw: 1 / odds.draw! / total, away: 1 / odds.away! / total};
+    evidence.market = market;
+    blend(market, MARKET_WEIGHT);
+    signals.push({label: "Live 1X2 Market Odds", detail: `Margin removed: ${(market.home * 100).toFixed(1)}% / ${(market.draw * 100).toFixed(1)}% / ${(market.away * 100).toFixed(1)}%. Full 1X2 prices inform outcomes and scorelines.`, impact: winner(market)});
+  }
+
+  // Reweight each outcome's score cells to the SAME blended probabilities. This
+  // retains the Poisson shape within 1/X/2 and makes every displayed number agree.
+  const original = {home: poisson.homeProb / 100, draw: poisson.drawProb / 100, away: poisson.awayProb / 100};
+  const scores = poisson.scores.map(s => ({...s, probability: s.probability * probs[outcome(s.homeGoals, s.awayGoals)] / original[outcome(s.homeGoals, s.awayGoals)]}));
+  scores.sort((a, b) => b.probability - a.probability);
+  const expectedHomeGoals = scores.reduce((s, c) => s + c.homeGoals * c.probability / 100, 0);
+  const expectedAwayGoals = scores.reduce((s, c) => s + c.awayGoals * c.probability / 100, 0);
+  const predictedResult = winner(probs);
+  const ordered = Object.values(probs).sort((x, y) => y - x);
+  const hasEvidence = validOdds || Math.min(h.weight, a.weight) >= 5;
+  const confidence = hasEvidence && ordered[0] >= 0.6 && ordered[0] - ordered[1] >= 0.2 ? "High"
+    : hasEvidence && ordered[0] >= 0.45 && ordered[0] - ordered[1] >= 0.1 ? "Medium" : "Low";
+  signals.push({label: "Blended Score Model", detail: `Expected goals: ${round(expectedHomeGoals)} – ${round(expectedAwayGoals)}. Most likely exact score: ${scores[0].score} (${scores[0].probability.toFixed(1)}%). An exact draw can be the largest single score even when all winning scorelines together favour a team.`, impact: predictedResult});
+  const prediction: MatchPrediction = {
+    position, homeTeam, awayTeam, homeProb: round(probs.home * 100), drawProb: round(probs.draw * 100), awayProb: round(probs.away * 100),
+    predictedResult, confidence, expectedHomeGoals: round(expectedHomeGoals), expectedAwayGoals: round(expectedAwayGoals),
+    totalExpectedGoals: round(expectedHomeGoals + expectedAwayGoals), mostLikelyScores: scores.slice(0, 5).map(s => ({...s, probability: round(s.probability)})),
+    h2hMatchesCount: h2h.length, positionSampleSize: pos?.totalMatches || 0, signals,
+    bookmakerOdds: odds, tournament: fixtureMeta?.tournament, country: fixtureMeta?.country, kickOffTime: fixtureMeta?.kickOffTime,
+  };
+  return {prediction, evidence};
+}
+
+export function predictMatch(...args: Parameters<typeof evaluateMatch>): MatchPrediction {
+  return evaluateMatch(...args).prediction;
 }
