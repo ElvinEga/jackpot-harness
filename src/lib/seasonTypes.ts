@@ -90,7 +90,9 @@ export const isDecidedSeasonMatch = (m: SeasonMatch): m is DecidedSeasonMatch =>
  * `result`, half-time block, `stats`) null or empty and only the market-average
  * prices filled.
  */
-export type UpcomingFixture = SeasonMatch;
+export type UpcomingFixture = SeasonMatch & {
+  source?: "football-data" | "espn";
+};
 
 export interface SeasonIndexEntry {
   season: string;
