@@ -105,3 +105,26 @@ test('malformed kickoff metadata does not make the model throw or return NaN', (
   assert.ok(Number.isFinite(p.homeProb));
   assert.ok(Number.isFinite(p.expectedHomeGoals));
 });
+
+test('future results cannot enter cached opponent ratings through the full input', () => {
+  const history = Array.from({length: 8}, (_, i) => match(i));
+  const meta = {kickOffTime: '2025-02-01T15:00:00Z'};
+  const complete = [...history, ...Array.from({length: 12}, (_, i) => match(i, {
+    date: `2026-01-${String(i+1).padStart(2,'0')}`, home_goals: 0, away_goals: 5,
+    total_goals: 5, score: '0-5', result: 'away'}))];
+  // Query a later date first to populate the complete rating timeline.
+  predictMatch(complete, 'Arsenal', 'Liverpool', 1, [], {kickOffTime: '2027-01-01T00:00:00Z'});
+  assert.deepEqual(predictMatch(complete, 'Arsenal', 'Liverpool', 1, [], meta),
+    predictMatch(history, 'Arsenal', 'Liverpool', 1, [], meta));
+});
+
+test('opponent ratings reward defeating the stronger opponent', async () => {
+  const {eloProbabilities} = await import('../src/lib/jackpotElo');
+  const history = Array.from({length: 20}, (_, i) => match(i, {home_team: 'Strong Club', away_team: 'Weak Club'}));
+  history.push(match(21, {date: '2025-01-22', home_team: 'Candidate A', away_team: 'Strong Club'}));
+  history.push(match(22, {date: '2025-01-22', home_team: 'Candidate B', away_team: 'Weak Club'}));
+  const p = eloProbabilities(history, 'Candidate A', 'Candidate B', '2025-01-23');
+  const reversed = eloProbabilities(history, 'Candidate B', 'Candidate A', '2025-01-23');
+  assert.ok(p.home > reversed.home);
+  assert.ok(Math.abs(p.home + p.draw + p.away - 1) < 1e-10);
+});
