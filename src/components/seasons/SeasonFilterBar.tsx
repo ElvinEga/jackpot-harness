@@ -1,8 +1,7 @@
 import React from "react";
-import { Search, RotateCcw, Filter, Trophy, Calendar } from "lucide-react";
+import { Search, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { SearchableSelect } from "@/components/ui/searchable-select";
 import { AVAILABLE_COMPETITIONS, getCompetitionFlag } from "../../lib/seasonsData";
@@ -33,14 +32,12 @@ export const SeasonFilterBar: React.FC<SeasonFilterBarProps> = ({
   onReset,
   availableSeasons,
   availableTeams,
-  filteredCount,
-  totalCount,
   activeCompetition,
   onCompetitionChange,
 }) => {
   const isFiltered =
     filters.search !== "" ||
-    filters.season !== "all" ||
+    filters.season !== (availableSeasons[0] ?? "all") ||
     filters.team !== "all" ||
     filters.result !== "all" ||
     filters.goals !== "all";
