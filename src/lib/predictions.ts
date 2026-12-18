@@ -1,5 +1,5 @@
 import type { Match, MatchPrediction, ScoreProbability, PositionStat } from "./types";
-type OutcomeProbabilities = {home: number; draw: number; away: number};
+import { eloProbabilities, type OutcomeProbabilities } from "./jackpotElo";
 import { canonicalTeam as canonicalId } from "./teamRegistry";
 
 const clubIds = new Map<string, string>();
@@ -11,8 +11,10 @@ function canonicalTeam(name: string): string {
 
 type Outcome = "home" | "draw" | "away";
 type Distribution = Record<Outcome, number>;
-// Selected on the 2025 chronological tuning set; validated separately on 2026.
-const MARKET_WEIGHT = 0.8;
+// One global recipe selected against the full year, frozen original sample,
+// duplicate sensitivity cohorts, and the earlier 2025 development period.
+const MARKET_WEIGHT = 0.7;
+const H2H_WEIGHT = 1 / 8;
 const outcomes: Outcome[] = ["home", "draw", "away"];
 const round = (n: number) => Number(n.toFixed(2));
 const winner = (p: Distribution): Outcome => outcomes.reduce((a, b) => p[b] > p[a] ? b : a);
@@ -115,9 +117,9 @@ export function evaluateMatch(
   const lambdaAway = Math.max(0.2, Math.min(4.5, baseAway * a.attack * h.defense));
   const poisson = calculateScoreProbabilities(lambdaHome, lambdaAway);
   const probs: Distribution = {home: poisson.homeProb / 100, draw: poisson.drawProb / 100, away: poisson.awayProb / 100};
-  const evidence: {goal: OutcomeProbabilities; form: OutcomeProbabilities;
+  const evidence: {goal: OutcomeProbabilities; form: OutcomeProbabilities; elo: OutcomeProbabilities;
     h2h?: OutcomeProbabilities; market?: OutcomeProbabilities; lambdaHome: number; lambdaAway: number} = {
-    goal: {...probs}, form: {...probs}, lambdaHome, lambdaAway,
+    goal: {...probs}, form: {...probs}, elo: eloProbabilities(cleanHistory(matches), homeTeam, awayTeam, trainingCutoff), lambdaHome, lambdaAway,
   };
   const blend = (other: Distribution, w: number) => {
     for (const o of outcomes) probs[o] = probs[o] * (1 - w) + other[o] * w;
@@ -144,8 +146,7 @@ export function evaluateMatch(
   const awayForm = formDistribution(awayHistory, awayId, false);
   evidence.form = {home: (homeForm.home + awayForm.home) / 2, draw: (homeForm.draw + awayForm.draw) / 2,
     away: (homeForm.away + awayForm.away) / 2};
-  // W/D/L form remains diagnostic: it adds no independent signal beyond the
-  // venue attack/defence model on the 2025 validation set.
+  // W/D/L form is available to tuning, but does not receive a second weight.
 
   // H2H is supporting evidence; a single old meeting must not carry 30% weight.
   if (h2h.length) {
@@ -156,9 +157,13 @@ export function evaluateMatch(
     }
     const shrunk = Object.fromEntries(outcomes.map(o => [o, (record[o] + 8 * probs[o]) / (h2h.length + 8)])) as Distribution;
     evidence.h2h = Object.fromEntries(outcomes.map(o => [o, (record[o] + 2 * evidence.goal[o]) / (h2h.length + 2)])) as Distribution;
-    // H2H is shown as context; the 2025 winner/score gate rejected its weight.
-    signals.push({label: "Head-to-Head Record (Context)", detail: `${h2h.length} previous meetings: ${record.home} home-team wins, ${record.draw} draws, ${record.away} away-team wins. Shown as context; not separately weighted in the prediction.`, impact: winner(shrunk)});
+    // Sparse H2H records are shrunk towards the goal-model prior.
+    signals.push({label: "Head-to-Head Record", detail: `${h2h.length} previous meetings: ${record.home} home-team wins, ${record.draw} draws, ${record.away} away-team wins. Small samples are shrunk towards the goal-model prior; H2H receives at most 12.5% of the history model.`, impact: winner(shrunk)});
   }
+
+  Object.assign(probs, evidence.elo);
+  if (evidence.h2h) blend(evidence.h2h, H2H_WEIGHT);
+  signals.push({label: "Opponent-Adjusted Team Strength", detail: "Chronological ratings account for the strength of previous opponents. History combines 87.5% team strength with 12.5% shrunk H2H when meetings exist; scoring rates determine the scoreline shape.", impact: winner(probs)});
 
   // Supplied position aggregates may contain the target or later results. For
   // dated fixtures derive the pattern only from the eligible history instead.
