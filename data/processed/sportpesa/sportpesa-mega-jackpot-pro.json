@@ -28150,5 +28150,141 @@
     "away_team": "Sandefjord Fotball",
     "score": "3-3",
     "result": "draw"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Fulham FC",
+    "away_team": "Brentford FC",
+    "score": "0-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "US Lecce",
+    "away_team": "Sassuolo Calcio",
+    "score": "0-1",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "FC Metz",
+    "away_team": "Stade Reims",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "OGC Nice",
+    "away_team": "Racing Club De Lens",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Sunderland AFC",
+    "away_team": "Nottingham Forest",
+    "score": "2-2",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "FC Lorient",
+    "away_team": "Lille OSC",
+    "score": "2-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "FSV Mainz",
+    "away_team": "SC Freiburg",
+    "score": "1-4",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Granada CF",
+    "away_team": "Girona FC",
+    "score": "0-0",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "RC Deportivo de A Coruna",
+    "away_team": "Athletic Bilbao",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Casa Pia Lisbon",
+    "away_team": "Nacional da Madeira",
+    "score": "0-1",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Lillestroem SK",
+    "away_team": "Tromsoe IL",
+    "score": "0-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Stade Rennais FC",
+    "away_team": "AS Monaco",
+    "score": "4-2",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "GKS Katowice",
+    "away_team": "Wisla Krakow",
+    "score": "5-3",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "PAOK Thessaloniki",
+    "away_team": "Panathinaikos Athens",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "Cordoba CF",
+    "away_team": "CD Castellon",
+    "score": "1-4",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "KAA Gent",
+    "away_team": "St. Truidense VV",
+    "score": "2-2",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-13",
+    "jackpot_id": 212,
+    "home_team": "SSC Napoli",
+    "away_team": "AC Milan",
+    "score": "1-1",
+    "result": "draw"
   }
 ]
