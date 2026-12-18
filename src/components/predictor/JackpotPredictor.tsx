@@ -450,7 +450,10 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
       const newFix: Record<number, FixtureEntry> = {};
       for (const m of found.matches) {
         if (m.position >= 1 && m.position <= maxPositions) {
-          newFix[m.position] = { home: m.home_team, away: m.away_team };
+          newFix[m.position] = {
+            home: m.home_team, away: m.away_team,
+            kickOffTime: m.date ? `${m.date}T00:00:00Z` : undefined,
+          };
         }
       }
       setCustomFixtures(newFix);
@@ -524,8 +527,8 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
           totalExpectedGoals: posStat ? posStat.avgGoals : 2.4,
           mostLikelyScores: posStat?.topScores.map((s) => ({
             score: s.score,
-            homeGoals: 0,
-            awayGoals: 0,
+            homeGoals: Number(s.score.split("-")[0]),
+            awayGoals: Number(s.score.split("-")[1]),
             probability: s.pct,
           })) || [
             { score: "1-1", homeGoals: 1, awayGoals: 1, probability: 14.5 },
@@ -964,7 +967,7 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
                 <TableHead className="text-center min-w-[70px] text-xs">
                   Avg Goals
                 </TableHead>
-                <TableHead className="text-center min-w-[90px] text-xs">
+                <TableHead className="text-center min-w-[90px] text-xs" title="The most probable individual scoreline. Its result may differ from the 1X2 pick, which combines all home-win, draw or away-win scorelines.">
                   Likely Score
                 </TableHead>
                 <TableHead className="text-center min-w-[90px] text-xs">
@@ -1114,7 +1117,7 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
                         {pred.mostLikelyScores[0]?.score || "1-1"}
                       </span>
                       <span className="text-muted-foreground ml-1">
-                        ({pred.mostLikelyScores[0]?.probability || 14}%)
+                        ({pred.mostLikelyScores[0]?.probability ?? 0}%)
                       </span>
                     </TableCell>
 
@@ -1287,7 +1290,7 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
               {/* Top 5 Likely Scores */}
               <div className="space-y-2">
                 <span className="font-semibold text-foreground text-xs block">
-                  Top 5 Most Likely Scores (Poisson Model):
+                  Top 5 Most Likely Scores (Blended Model):
                 </span>
                 <div className="grid grid-cols-5 gap-2">
                   {detailMatch.mostLikelyScores.map((sc, i) => (
