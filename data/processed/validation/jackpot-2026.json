@@ -1,0 +1,98 @@
+[
+  {
+    "scenario": "History only",
+    "baselineRef": "6ac4e7e",
+    "year": "2026",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 2240,
+      "correctPicks": 741,
+      "correctScores": 217,
+      "accuracy": 33.08,
+      "exactScore": 9.69,
+      "logLoss": 1.1898,
+      "brier": 0.7182
+    },
+    "current": {
+      "n": 2240,
+      "correctPicks": 774,
+      "correctScores": 293,
+      "accuracy": 34.55,
+      "exactScore": 13.08,
+      "logLoss": 1.1145,
+      "brier": 0.6782
+    }
+  },
+  {
+    "scenario": "History only (near-date targets collapsed)",
+    "baselineRef": "6ac4e7e",
+    "year": "2026",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 1877,
+      "correctPicks": 611,
+      "correctScores": 175,
+      "accuracy": 32.55,
+      "exactScore": 9.32,
+      "logLoss": 1.196,
+      "brier": 0.7206
+    },
+    "current": {
+      "n": 1877,
+      "correctPicks": 648,
+      "correctScores": 244,
+      "accuracy": 34.52,
+      "exactScore": 13,
+      "logLoss": 1.1131,
+      "brier": 0.6771
+    }
+  },
+  {
+    "scenario": "Matched pre-match 1X2 odds",
+    "baselineRef": "6ac4e7e",
+    "year": "2026",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 626,
+      "correctPicks": 215,
+      "correctScores": 57,
+      "accuracy": 34.35,
+      "exactScore": 9.11,
+      "logLoss": 1.1305,
+      "brier": 0.6894
+    },
+    "current": {
+      "n": 626,
+      "correctPicks": 254,
+      "correctScores": 67,
+      "accuracy": 40.58,
+      "exactScore": 10.7,
+      "logLoss": 1.088,
+      "brier": 0.6594
+    }
+  },
+  {
+    "scenario": "Matched pre-match 1X2 odds (near-date targets collapsed)",
+    "baselineRef": "6ac4e7e",
+    "year": "2026",
+    "embargoDays": 2,
+    "baseline": {
+      "n": 453,
+      "correctPicks": 150,
+      "correctScores": 38,
+      "accuracy": 33.11,
+      "exactScore": 8.39,
+      "logLoss": 1.1394,
+      "brier": 0.6952
+    },
+    "current": {
+      "n": 453,
+      "correctPicks": 182,
+      "correctScores": 46,
+      "accuracy": 40.18,
+      "exactScore": 10.15,
+      "logLoss": 1.089,
+      "brier": 0.66
+    }
+  }
+]
