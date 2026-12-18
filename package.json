@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "bun test tests/",
+    "benchmark:jackpot": "bun scripts/benchmark-jackpot.ts",
+    "tune:jackpot": "bun scripts/tune-jackpot.ts",
     "build": "tsc -b && vite build",
     "build:data": "uv run python src/build_json.py",
     "fetch:seasons": "uv run python src/fetch_seasons.py",
