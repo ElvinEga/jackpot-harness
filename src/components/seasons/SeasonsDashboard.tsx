@@ -1,10 +1,8 @@
 import React, { useState, useMemo } from "react";
 import {
-  Trophy,
   Loader2,
   AlertCircle,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { SearchableSelect } from "@/components/ui/searchable-select";
@@ -157,9 +155,9 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
 
   // Explorer state
   const [selectedDetailMatch, setSelectedDetailMatch] = useState<SeasonMatch | null>(null);
-  const [explorerFilters, setExplorerFilters] = useState<SeasonFiltersState>({
+  const [explorerFilterState, setExplorerFilters] = useState<SeasonFiltersState>({
     search: "",
-    season: "all",
+    season: "",
     team: "all",
     result: "all",
     goals: "all",
@@ -176,6 +174,12 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
     }
     return Array.from(set).sort().reverse();
   }, [seasonIndex, allMatches]);
+
+  // An untouched Explorer filter follows the latest available season.
+  const explorerFilters = useMemo(() => ({
+    ...explorerFilterState,
+    season: explorerFilterState.season || availableSeasons[0] || "all",
+  }), [explorerFilterState, availableSeasons]);
 
   // Default to the latest available season until the user selects one.
   const activeSeason =
@@ -365,7 +369,7 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
             onReset={() =>
               setExplorerFilters({
                 search: "",
-                season: "all",
+                season: "",
                 team: "all",
                 result: "all",
                 goals: "all",
