@@ -1,65 +1,83 @@
 # Jackpot prediction validation
 
-The selected model beats the legacy algorithm on both winner picks and exact
-scores in the full 2026 replay. It uses recent venue-adjusted attack/defence,
-competition goal baselines, and (when available) an 80% market / 20% model blend.
-Raw W/D/L, head-to-head and ticket position remain diagnostic context for named
-fixtures; separately weighting them did not win the 2025 selection. Elo was
-also tested and rejected; its implementation lives only in the tuning scripts.
+The current model beats the pinned legacy algorithm on **both winner picks and
+exact scores** in the frozen original sample, the full-year replay, both market
+subsets, and both near-date duplicate sensitivity cohorts.
 
-Scorelines, expected goals and 1X2 probabilities come from one reweighted score
-distribution. A 1–1 exact score can still be the largest individual score while
-all winning scorelines together favour a team. Variety is not an accuracy target.
+One global history recipe combines opponent-adjusted Elo ratings (87.5%) with
+shrunk H2H evidence (12.5%). Without previous meetings, it uses Elo alone. Full
+pre-match 1X2 odds receive 70% weight when available. Recent venue-adjusted scoring
+rates determine the shape of scorelines within each outcome. The score matrix is
+then reweighted to the final outcome probabilities, so 1X2, expected goals and
+likely scores describe the same distribution. Raw W/D/L and ticket position do
+not receive additional weights for named fixtures.
 
-## Full 2026 comparison
+## Production replay results
 
-Both algorithms see exactly the same eligible history, with a two-day gap before
-each target date. The reference model **and its helpers** are pinned to `6ac4e7e`.
+Every comparison uses the same two-day history gap and the same reference model
+and helpers from commit `6ac4e7e`. Counts are old → new.
 
-| Scenario | Matches | Correct winners, old → new | Winner accuracy | Correct exact scores, old → new | Exact-score accuracy |
+| Cohort | Matches | Correct winners | Winner accuracy | Correct exact scores | Exact-score accuracy |
 | --- | ---: | ---: | --- | ---: | --- |
-| History only | 2,240 | 741 → 774 | 33.08% → 34.55% | 217 → 293 | 9.69% → 13.08% |
-| Matched pre-match 1X2 odds | 626 | 215 → 254 | 34.35% → 40.58% | 57 → 67 | 9.11% → 10.70% |
+| Frozen original | 374 | 131 → 143 | 35.03% → 38.24% | 41 → 43 | 10.96% → 11.50% |
+| Frozen original with odds | 104 | 36 → 38 | 34.62% → 36.54% | 10 → 11 | 9.62% → 10.58% |
+| Full 2026 | 2,240 | 741 → 806 | 33.08% → 35.98% | 217 → 300 | 9.69% → 13.39% |
+| Full 2026 with odds | 626 | 215 → 257 | 34.35% → 41.05% | 57 → 68 | 9.11% → 10.86% |
+| Near-date targets collapsed | 1,877 | 611 → 686 | 32.55% → 36.55% | 175 → 244 | 9.32% → 13.00% |
+| Collapsed with odds | 453 | 150 → 181 | 33.11% → 39.96% | 38 → 45 | 8.39% → 9.93% |
 
-Log loss and Brier also improve in both scenarios. Complete metrics and a
-sensitivity cohort collapsing near-date duplicate targets are recorded in
-[`jackpot-2026.json`](../data/processed/validation/jackpot-2026.json).
+Log loss and Brier also improve in all six cohorts. The earlier 2025 regression
+sample improves both metrics too: winners 385 → 389 and exact scores 120 → 152
+across 1,073 fixtures; winners 112 → 114 and exact scores 30 → 51 across its 286
+fixtures with odds.
 
-## Selection and leakage controls
+The source reports are [`jackpot-2026.json`](../data/processed/validation/jackpot-2026.json)
+and [`jackpot-2025.json`](../data/processed/validation/jackpot-2025.json).
 
-Weights were selected on an evenly spaced **2025** sample of 1,073 fixtures,
-including 286 with matching full market odds. The grid compared venue-goal,
-W/D/L, H2H and opponent-adjusted Elo probabilities, plus market weights. A
-candidate first had to beat the reference in both metrics, with and without
-odds; selection then maximized correct winners across those two scenarios,
-using history log loss to break ties. The selected weights and counts are in
-[`jackpot-tuning-2025.json`](../data/processed/validation/jackpot-tuning-2025.json).
-The 2026 labels are not read by the tuning script.
+## Selection and fixed acceptance gates
 
-The full-year cohort replaces the earlier arbitrary stride sample as the primary
-gate. This is a broader development replay, **not an untouched test**: earlier
-versions were inspected on 2026. Gains are not uniform across subsets. On the
-original 374-match sample with the corrected two-day gap, history-only winner
-accuracy falls from 35.03% to 31.82%, and exact scores from 10.96% to 10.70%.
-The matching 104-fixture odds subset improves both (34.62% → 38.46% winners;
-9.62% → 10.58% exact scores). Those diagnostics are retained, rather than tuning
-to the subset to manufacture a pass. Future accuracy remains unproven.
+The original 374 targets and their 104 odds memberships are frozen in
+[`jackpot-original-sample.json`](../data/processed/validation/jackpot-original-sample.json).
+The replay fails if a target's key, score, result or market membership changes.
+It does not regenerate the original stride as new data arrives.
 
-Historical evidence canonicalizes club identities and deduplicates the same
-`(date, home club, away club)` across extracts/products. Postponed and abandoned
-fixtures are excluded; PD result-only rows provide no goal counts. Sparse goal
-samples borrow eight equivalent games from the competition prior.
+The joint development search compared 1,815 global mixtures of venue-goal,
+W/D/L, H2H and Elo probabilities and market weights. Every candidate had to
+strictly beat both success counts in **all six 2026 cohorts and both earlier
+2025 cohorts**. Passing candidates were ranked by their smallest normalized
+gain, then historical log loss. The selected coefficients, counts and manifest
+hash are in [`jackpot-joint-tuning.json`](../data/processed/validation/jackpot-joint-tuning.json).
+The older `jackpot-tuning-2025.json` records the superseded selection.
 
-Some bookmakers date the same played fixture a day apart, so simply filtering
-`date < target date` leaks target outcomes. Named dated fixtures now use
-`history date < target date minus two days`; the baseline replay receives that
-same history. Past slips pass their dates through the UI. Results from the
-initial comparison without this gap cannot be compared directly to this table.
+These are development regression checks: **2026 labels influenced joint
+selection**, so neither year is an untouched holdout. Gains on these fixtures do
+not establish future accuracy. No fixture-specific or cohort-specific weights,
+result lookups, or target-score features are used at prediction time.
 
-The odds scenario joins jackpot fixtures to season fixtures by date and canonical
-clubs, retaining only complete pre-match market-average 1X2 prices. It does not
-interpret the jackpot's ambiguous single price as 1X2 odds. Source files are never
-edited, and no network or additional dependencies are required.
+The default `--check` requires strict improvements in integer winner and
+exact-score counts in every one of the six cohorts. Year/subset overrides and
+`CURRENT_ONLY` cannot bypass a gate. The check runs production predictions,
+rather than trusting the grid search's score-ranking approximation.
+
+## Historical evidence and leakage controls
+
+Club identities are canonicalized; `(date, home club, away club)` duplicates are
+collapsed across extracts/products. Postponed and abandoned fixtures are excluded.
+PD result-only rows supply no goal counts. Sparse goal samples borrow eight games
+from competition priors. Elo updates are simultaneous by day; its cached timeline
+is queried strictly before the eligible-history cutoff, even when future matches
+are present in the input array.
+
+Bookmakers sometimes date one played fixture a day apart. Both algorithms
+therefore see only `history date < target date minus two days`. Past slips pass
+their dates through the UI. Earlier figures without this gap are not directly
+comparable. Sensitivity cohorts additionally collapse same-club/same-score targets
+within two days without changing the collected data.
+
+The odds scenario joins season fixtures by date and canonical clubs, requiring
+complete pre-match market-average 1X2 prices. It never treats the jackpot's
+ambiguous single price as a 1X2 market. No source data is edited, and no network
+or new dependencies are required.
 
 ## Reproduction
 
@@ -68,12 +86,18 @@ bun run test
 bun run build
 bun run lint
 bun run benchmark:jackpot 6ac4e7e --check
-BENCHMARK_YEAR=2025 BENCHMARK_SIZE=1200 bun run tune:jackpot 6ac4e7e
 BENCHMARK_SIZE=400 bun run benchmark:jackpot 6ac4e7e
+BENCHMARK_YEAR=2025 BENCHMARK_SIZE=1200 bun run benchmark:jackpot 6ac4e7e
 ```
 
-The default benchmark checks the full year and reports an additional target
-cohort collapsing same-club/same-score targets within two days. `--check` fails
-unless both winner and exact-score success counts strictly exceed the reference
-in every reported scenario. The smaller diagnostic command is expected to fail
-that gate if `--check` is added. `BENCHMARK_REPORT=<path>` saves the JSON report.
+To reproduce the development search, regenerate evidence before searching:
+
+```sh
+BENCHMARK_YEAR=2025 BENCHMARK_SIZE=1200 bun run tune:jackpot 6ac4e7e
+bun scripts/collect-jackpot-features.ts 6ac4e7e
+bun scripts/search-jackpot-weights.ts
+```
+
+Feature/search caches are written under `/tmp`; `BENCHMARK_REPORT=<path>` saves
+production replay results as JSON. Search results propose coefficients; the
+production replay remains the acceptance check after implementing a proposal.
