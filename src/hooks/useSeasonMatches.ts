@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import {
   fetchSeasonIndex,
   fetchAllSeasonMatches,
-  fetchUpcomingFixtures,
 } from "../lib/seasonsData";
+import { fetchLeagueFixtures } from "../lib/upcomingFixtures";
 import type { SeasonIndex, SeasonMatch, UpcomingFixture } from "../lib/seasonTypes";
 
 export function useSeasonIndex(competition = "premier_league") {
@@ -26,13 +26,11 @@ export function useSeasonMatches(competition = "premier_league") {
   });
 }
 
-export function useUpcomingFixtures() {
+export function useUpcomingFixtures(division: string, history: SeasonMatch[]) {
   return useQuery<UpcomingFixture[]>({
-    queryKey: ["season-fixtures"],
-    queryFn: fetchUpcomingFixtures,
-    // The card only moves when the data is re-synced and redeployed.
-    staleTime: Infinity,
-    gcTime: 1000 * 60 * 60 * 2,
-    refetchOnWindowFocus: false,
+    queryKey: ["season-fixtures", division],
+    queryFn: () => fetchLeagueFixtures(division, history),
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 30,
   });
 }
