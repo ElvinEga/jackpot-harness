@@ -36,6 +36,8 @@ import {
   getAllTeams,
   getTeamAppearances,
 } from "../../lib/teams";
+import { predictDixonColes } from "../../lib/dixonColes";
+import { usePredictorHistory } from "../../hooks/usePredictorHistory";
 import type { Match, PositionStat } from "../../lib/types";
 import { TeamSearchInput } from "../common/TeamSearchInput";
 
@@ -58,6 +60,8 @@ export const ExplorerActionsModal: React.FC<ExplorerActionsModalProps> = ({
   allMatches,
   onNavigateToH2H,
 }) => {
+  const [useDixonColes, setUseDixonColes] = useState(false);
+  const seasonHistory = usePredictorHistory(isOpen && useDixonColes);
   const [activeTab, setActiveTab] = useState<ExplorerActionType>(initialAction);
 
   // Focus match (first selected or latest)
@@ -125,6 +129,9 @@ export const ExplorerActionsModal: React.FC<ExplorerActionsModalProps> = ({
 
   // Poisson & Prediction
   const prediction = useMemo(() => {
+    if (useDixonColes && seasonHistory.data) {
+      return predictDixonColes(allMatches, seasonHistory.data, teamA, teamB, {}, selectedPosition);
+    }
     return predictMatch(
       allMatches,
       teamA,
@@ -132,7 +139,7 @@ export const ExplorerActionsModal: React.FC<ExplorerActionsModalProps> = ({
       selectedPosition,
       positionStats,
     );
-  }, [allMatches, teamA, teamB, selectedPosition, positionStats]);
+  }, [allMatches, teamA, teamB, selectedPosition, positionStats, seasonHistory.data, useDixonColes]);
 
   // Goals & Probabilities
   const goalsModel = useMemo(() => {
@@ -554,6 +561,15 @@ export const ExplorerActionsModal: React.FC<ExplorerActionsModalProps> = ({
 
           {/* 3. Team Likelihood View */}
           <TabsContent value="likelihood" className="space-y-4 pt-3 text-xs">
+            <label className="flex items-center gap-2 text-muted-foreground">
+              Model
+              <select className="rounded-md border border-border bg-background px-2 py-1 text-foreground"
+                value={useDixonColes ? "dc" : "original"} onChange={e => setUseDixonColes(e.target.value === "dc")}>
+                <option value="original">Original</option>
+                <option value="dc">Dixon–Coles V2</option>
+              </select>
+              {useDixonColes && !seasonHistory.data && (seasonHistory.isError ? "History unavailable; showing original." : "Loading history.")}
+            </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
               <div className="p-3 rounded-xl bg-card border border-border">
                 <span className="text-muted-foreground text-xs block truncate">
