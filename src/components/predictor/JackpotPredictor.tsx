@@ -62,6 +62,8 @@ import {
 } from "../../lib/mozzart";
 import { computePositionStats } from "../../lib/positions";
 import { predictMatch } from "../../lib/predictions";
+import { predictDixonColes } from "../../lib/dixonColes";
+import { usePredictorHistory } from "../../hooks/usePredictorHistory";
 import {
   fetchActiveSportPesaJackpot,
   type ParsedSportPesaJackpot,
@@ -110,6 +112,8 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
   matches,
   onSelectTeamForH2H,
 }) => {
+  const [useDixonColes, setUseDixonColes] = useState(false);
+  const seasonHistory = usePredictorHistory(useDixonColes);
   // Extract unique sorted teams and frequencies
   const allTeams = useMemo(() => getAllTeams(matches), [matches]);
   const teamAppearances = useMemo(() => getTeamAppearances(matches), [matches]);
@@ -489,8 +493,7 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
       const aTeam = fix?.away?.trim() || "";
 
       if (hTeam && aTeam) {
-        list.push(
-          predictMatch(matches, hTeam, aTeam, p, positionStats, {
+        const meta = {
             odds:
               fix?.homeOdds && fix?.drawOdds && fix?.awayOdds
                 ? { home: fix.homeOdds, draw: fix.drawOdds, away: fix.awayOdds }
@@ -498,8 +501,10 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
             tournament: fix?.tournament,
             country: fix?.country,
             kickOffTime: fix?.kickOffTime,
-          }),
-        );
+        };
+        list.push(useDixonColes && seasonHistory.data
+          ? predictDixonColes(matches, seasonHistory.data, hTeam, aTeam, meta, p)
+          : predictMatch(matches, hTeam, aTeam, p, positionStats, meta));
       } else {
         // Fallback to pure position historical pattern if no teams specified
         const posStat = positionStats.find((s) => s.position === p);
@@ -548,7 +553,7 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
       }
     }
     return list;
-  }, [maxPositions, customFixtures, matches, positionStats]);
+  }, [maxPositions, customFixtures, matches, positionStats, seasonHistory.data, useDixonColes]);
 
   // Copy full slip as formatted text (e.g. "1. 1 (61%), 2. X (42%)...")
   const handleCopySlip = () => {
@@ -584,13 +589,26 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
             Predictor
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
-            Predict upcoming jackpot slips from historical position patterns
-            and team form.
+            {useDixonColes && seasonHistory.isError
+              ? "Season history unavailable. Showing original predictions."
+              : useDixonColes && !seasonHistory.data
+                ? "Loading season history. Showing original predictions."
+                : useDixonColes
+                  ? "Dixon–Coles uses season and jackpot history."
+                  : "Original jackpot predictor."}
           </p>
         </div>
 
         {/* Controls: API Prefill & Copy Prediction Slip */}
         <div className="flex items-center gap-2">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
+            Model
+            <select className="rounded-md border border-border bg-background px-2 py-1.5 text-foreground"
+              value={useDixonColes ? "dc" : "original"} onChange={e => setUseDixonColes(e.target.value === "dc")}>
+              <option value="original">Original</option>
+              <option value="dc">Dixon–Coles V2</option>
+            </select>
+          </label>
           <Button
             variant="outline"
             size="sm"
@@ -968,7 +986,7 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
                   Avg Goals
                 </TableHead>
                 <TableHead className="text-center min-w-[90px] text-xs" title="The most probable individual scoreline. Its result may differ from the 1X2 pick, which combines all home-win, draw or away-win scorelines.">
-                  Likely Score
+                  Top Scores
                 </TableHead>
                 <TableHead className="text-center min-w-[90px] text-xs">
                   Prediction
@@ -1113,12 +1131,11 @@ export const JackpotPredictor: React.FC<JackpotPredictorProps> = ({
 
                     {/* Most Likely Score */}
                     <TableCell className="text-center tabular-nums text-xs">
-                      <span className="font-medium text-foreground">
-                        {pred.mostLikelyScores[0]?.score || "1-1"}
-                      </span>
-                      <span className="text-muted-foreground ml-1">
-                        ({pred.mostLikelyScores[0]?.probability ?? 0}%)
-                      </span>
+                      {pred.mostLikelyScores.slice(0, 3).map((score, i) => (
+                        <div key={score.score} className={i === 0 ? "font-medium text-foreground" : "text-muted-foreground"}>
+                          {score.score} ({score.probability}%)
+                        </div>
+                      ))}
                     </TableCell>
 
                     {/* Predicted Result Badge */}
