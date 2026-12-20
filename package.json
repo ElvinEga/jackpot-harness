@@ -11,10 +11,13 @@
     "build": "tsc -b && vite build",
     "build:data": "uv run python src/build_json.py",
     "fetch:seasons": "uv run python src/fetch_seasons.py",
-    "build:seasons": "uv run python src/build_seasons.py",
-    "sync:seasons": "uv run python src/fetch_seasons.py && uv run python src/build_seasons.py",
+    "build:seasons": "uv run python src/build_seasons.py && bun run build:predictor-history",
+    "sync:seasons": "uv run python src/fetch_seasons.py && uv run python src/build_seasons.py && bun run build:predictor-history",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:predictor-history": "uv run python scripts/build-predictor-history.py",
+    "benchmark:dixon-coles": "bun scripts/benchmark-dixon-coles.ts",
+    "benchmark:dixon-coles:jackpot": "bun scripts/benchmark-dixon-coles-jackpot.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
