@@ -28286,5 +28286,277 @@
     "away_team": "AC Milan",
     "score": "1-1",
     "result": "draw"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "AC Milan",
+    "away_team": "Como 1907",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "CA Osasuna",
+    "away_team": "Villarreal CF",
+    "score": "1-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "RB Leipzig",
+    "away_team": "Borussia Dortmund",
+    "score": "2-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "VfL Bochum",
+    "away_team": "1. FC Magdeburg",
+    "score": "2-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Albacete Balompie",
+    "away_team": "RCD Mallorca",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Colchester United",
+    "away_team": "Fleetwood Town",
+    "score": "0-1",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "SC Cambuur",
+    "away_team": "FC Groningen",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Sunderland AFC",
+    "away_team": "Crystal Palace",
+    "score": "2-2",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Venezia FC",
+    "away_team": "AC Monza",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "FC Uta Arad",
+    "away_team": "FC Universitatea Cluj",
+    "score": "2-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Nacional da Madeira",
+    "away_team": "Moreirense FC",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "FC Fleury 91",
+    "away_team": "US Concarneau",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Getafe CF",
+    "away_team": "Levante UD",
+    "score": "1-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "KVC Westerlo",
+    "away_team": "KAA Gent",
+    "score": "3-2",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Schalke 04",
+    "away_team": "Borussia Monchengladbach",
+    "score": "2-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Atalanta BC",
+    "away_team": "SSC Napoli",
+    "score": "2-2",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-20",
+    "jackpot_id": 213,
+    "home_team": "Santa Clara Azores",
+    "away_team": "Vitoria SC Guimaraes",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Tottenham Hotspur",
+    "away_team": "AFC Bournemouth",
+    "score": "1-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Preston North End",
+    "away_team": "Derby County",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Dundee FC",
+    "away_team": "St Mirren FC",
+    "score": "3-2",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Falkirk FC",
+    "away_team": "Dundee United",
+    "score": "0-1",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "St. Johnstone FC",
+    "away_team": "Aberdeen FC",
+    "score": "2-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Peterborough United",
+    "away_team": "Wycombe Wanderers",
+    "score": "2-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Oldham Athletic",
+    "away_team": "York City FC",
+    "score": "5-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Exeter City",
+    "away_team": "Newport County",
+    "score": "0-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Crawley Town",
+    "away_team": "Gillingham FC",
+    "score": "2-2",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Bristol Rovers",
+    "away_team": "Walsall FC",
+    "score": "1-2",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Salford City",
+    "away_team": "Grimsby Town",
+    "score": "1-1",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Scunthorpe United",
+    "away_team": "Altrincham FC",
+    "score": "0-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Slough Town",
+    "away_team": "Maidenhead United FC",
+    "score": "1-0",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Walton and Hersham FC",
+    "away_team": "Hampton & Richmond Borough",
+    "score": "2-1",
+    "result": "home"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Chorley FC",
+    "away_team": "Morecambe FC",
+    "score": "0-0",
+    "result": "draw"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "Worksop Town",
+    "away_team": "Hednesford Town",
+    "score": "2-3",
+    "result": "away"
+  },
+  {
+    "date": "2026-12-26",
+    "jackpot_id": 214,
+    "home_team": "KV Kortrijk",
+    "away_team": "Cercle Brugge",
+    "score": "0-1",
+    "result": "away"
   }
 ]
