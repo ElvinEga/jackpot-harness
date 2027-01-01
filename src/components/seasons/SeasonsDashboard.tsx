@@ -6,7 +6,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { SearchableSelect } from "@/components/ui/searchable-select";
-import type { SeasonMatch } from "../../lib/seasonTypes";
+import type { SeasonMatch, UpcomingFixture } from "../../lib/seasonTypes";
 import { useSeasonMatches, useSeasonIndex } from "../../hooks/useSeasonMatches";
 import { AVAILABLE_COMPETITIONS, getCompetitionFlag } from "../../lib/seasonsData";
 import { canonicalTeam } from "../../lib/teamRegistry";
@@ -72,6 +72,14 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
   const [selectedTeam, setSelectedTeam] = useState<string>("Arsenal");
   const [predHome, setPredHome] = useState<string>("Liverpool");
   const [predAway, setPredAway] = useState<string>("Arsenal");
+  const [predictionRequest, setPredictionRequest] = useState<{
+    home: string; away: string; fixture?: UpcomingFixture; competition: string; id: number;
+  }>();
+  React.useEffect(() => {
+    if (currentTab !== "predictor" || predictionRequest?.competition !== activeCompetition) {
+      setPredictionRequest(undefined);
+    }
+  }, [currentTab, activeCompetition, predictionRequest?.competition]);
 
   const handleCompetitionChange = (compId: string) => {
     if (setControlledCompetition) {
@@ -269,9 +277,10 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
     setCurrentTab("deepdive");
   };
 
-  const handlePredictMatchup = (home: string, away: string) => {
+  const handlePredictMatchup = (home: string, away: string, fixture?: UpcomingFixture) => {
     setPredHome(home);
     setPredAway(away);
+    setPredictionRequest({ home, away, fixture, competition: activeCompetition, id: Date.now() });
     setCurrentTab("predictor");
   };
 
@@ -413,7 +422,10 @@ export const SeasonsDashboard: React.FC<SeasonsDashboardProps> = ({
 
       {currentTab === "predictor" && (
         <SeasonMatchPredictor
+          key={`${activeCompetition}-${predictionRequest?.id ?? "next"}`}
           matches={allMatches}
+          competition={activeCompetition}
+          initialMatchup={predictionRequest?.competition === activeCompetition ? predictionRequest : undefined}
           defaultHomeTeam={predHome}
           defaultAwayTeam={predAway}
         />
