@@ -44,6 +44,32 @@ test("refresh preserves the chosen match and applies its latest odds and kickoff
   assert.equal(refreshedPredictorFixture(chosen, [chosen], true, Date.parse(chosen.kickoff_at!)), undefined);
 });
 
+test("a refreshed kickoff remains selectable after its original kickoff has passed", () => {
+  const chosen = fixture();
+  const updated = fixture({ kickoff_at: "2027-01-02T18:00:00Z" });
+  const now = Date.parse("2027-01-02T16:00:00Z");
+  assert.equal(refreshedPredictorFixture(chosen, [updated], true, now), updated);
+});
+
+test("stable schedule identity follows a rescheduled game and its new history cutoff", () => {
+  const chosen = fixture({ source: "espn", source_event_id: "match-123" });
+  const updated = fixture({ source: "espn", source_event_id: "match-123", date: "2027-01-04", kickoff_at: "2027-01-04T18:00:00Z" });
+  const rematch = fixture({ source: "espn", source_event_id: "match-456", date: "2027-01-05", kickoff_at: "2027-01-05T18:00:00Z" });
+  const current = refreshedPredictorFixture(chosen, [rematch, updated], true, Date.parse("2027-01-03T12:00:00Z"));
+  assert.equal(current, updated);
+  const newlyPlayed = fixture({ date: "2027-01-03", result: "home" });
+  assert.deepEqual(historyBeforeFixture([newlyPlayed, updated], current), [newlyPlayed]);
+  assert.equal(refreshedPredictorFixture(chosen, [rematch], true, 0), undefined);
+  assert.equal(refreshedPredictorFixture(chosen, [{ ...updated, division: "E1" }], true, 0), undefined);
+});
+
+test("refresh matching still canonicalises clubs when the source has no event id", () => {
+  const chosen = fixture({ home_team: "Arsenal FC" });
+  const updated = fixture();
+  assert.equal(refreshedPredictorFixture(chosen, [updated], true, 0), updated);
+  assert.equal(refreshedPredictorFixture(chosen, [updated], true, Date.parse("2027-01-02T18:00:00Z")), undefined);
+});
+
 test("manual selection carries no fixture odds even when the schedule refreshes", () => {
   assert.equal(refreshedPredictorFixture(undefined, [fixture()], true, 0), undefined);
   const homeFavoured = predictSeasonMatch([], "New home", "New away", fixture().odds);
