@@ -31,6 +31,7 @@ export function useUpcomingFixtures(division: string, history: SeasonMatch[]) {
     queryKey: ["season-fixtures", division],
     queryFn: () => fetchLeagueFixtures(division, history),
     staleTime: 1000 * 60 * 5,
+    refetchInterval: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 30,
   });
 }
