@@ -92,6 +92,7 @@ export const isDecidedSeasonMatch = (m: SeasonMatch): m is DecidedSeasonMatch =>
  */
 export type UpcomingFixture = SeasonMatch & {
   source?: "football-data" | "espn";
+  kickoff_at?: string;
 };
 
 export interface SeasonIndexEntry {
