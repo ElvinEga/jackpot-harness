@@ -47,12 +47,12 @@ export const SeasonMatchPredictor: React.FC<SeasonMatchPredictorProps> = ({
       setSelection({ home: fixtures[0].home_team, away: fixtures[0].away_team, fixture: fixtures[0] });
     }
   }, [selection, fixtures]);
-  const selectedFixture = refreshedPredictorFixture(selection?.fixture, fixtures, schedule.isSuccess, now);
+  const selectedFixture = refreshedPredictorFixture(selection?.fixture, fixtures, schedule.data !== undefined, now);
   const unavailable = !!selection?.fixture && !selectedFixture;
-  const homeTeam = selection?.home ?? historyTeams.find((team) => canonicalTeam(team) === canonicalTeam(defaultHomeTeam)) ?? historyTeams[0] ?? defaultHomeTeam;
-  const awayTeam = selection?.away ?? historyTeams.find((team) => canonicalTeam(team) === canonicalTeam(defaultAwayTeam)) ?? historyTeams[1] ?? defaultAwayTeam;
+  const homeTeam = selectedFixture?.home_team ?? selection?.home ?? historyTeams.find((team) => canonicalTeam(team) === canonicalTeam(defaultHomeTeam)) ?? historyTeams[0] ?? defaultHomeTeam;
+  const awayTeam = selectedFixture?.away_team ?? selection?.away ?? historyTeams.find((team) => canonicalTeam(team) === canonicalTeam(defaultAwayTeam)) ?? historyTeams[1] ?? defaultAwayTeam;
   const allTeams = useMemo(() => [...new Map([...historyTeams, homeTeam, awayTeam].map((team) => [canonicalTeam(team), team])).values()], [historyTeams, homeTeam, awayTeam]);
-  const predictionHistory = useMemo(() => historyBeforeFixture(matches, selection?.fixture), [matches, selection?.fixture]);
+  const predictionHistory = useMemo(() => historyBeforeFixture(matches, selectedFixture ?? selection?.fixture), [matches, selectedFixture, selection?.fixture]);
   const limitedHistory = [homeTeam, awayTeam].filter((team) => !predictionHistory.some((match) => match.result &&
     (canonicalTeam(match.home_team) === canonicalTeam(team) || canonicalTeam(match.away_team) === canonicalTeam(team))));
 
