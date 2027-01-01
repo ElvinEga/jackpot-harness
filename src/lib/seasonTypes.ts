@@ -92,6 +92,8 @@ export const isDecidedSeasonMatch = (m: SeasonMatch): m is DecidedSeasonMatch =>
  */
 export type UpcomingFixture = SeasonMatch & {
   source?: "football-data" | "espn";
+  /** Stable live-schedule identity, retained when a fixture is rescheduled. */
+  source_event_id?: string;
   kickoff_at?: string;
 };
 
