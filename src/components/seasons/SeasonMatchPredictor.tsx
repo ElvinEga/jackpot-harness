@@ -7,44 +7,54 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SearchableSelect } from "@/components/ui/searchable-select";
 import { TeamLogo } from "@/components/TeamLogo";
-import type { SeasonMatch } from "../../lib/seasonTypes";
+import type { SeasonMatch, UpcomingFixture } from "../../lib/seasonTypes";
 import { getAllSeasonTeams } from "../../lib/seasonsAnalytics";
 import { predictSeasonMatch } from "../../lib/seasonsPredictor";
+import { useUpcomingFixtures } from "../../hooks/useSeasonMatches";
+import { AVAILABLE_COMPETITIONS } from "../../lib/seasonsData";
+import { canonicalTeam } from "../../lib/teamRegistry";
+import { historyBeforeFixture, refreshedPredictorFixture, upcomingPredictorFixtures } from "../../lib/predictorFixtures";
+import { PredictorFixtureBoard } from "./PredictorFixtureBoard";
 
 interface SeasonMatchPredictorProps {
   matches: SeasonMatch[];
   defaultHomeTeam?: string;
   defaultAwayTeam?: string;
+  competition: string;
+  initialMatchup?: { home: string; away: string; fixture?: UpcomingFixture };
 }
 
 export const SeasonMatchPredictor: React.FC<SeasonMatchPredictorProps> = ({
   matches,
   defaultHomeTeam = "Liverpool",
   defaultAwayTeam = "Arsenal",
+  competition,
+  initialMatchup,
 }) => {
-  const allTeams = useMemo(() => getAllSeasonTeams(matches), [matches]);
-
-  const [homeTeam, setHomeTeam] = useState<string>(
-    allTeams.includes(defaultHomeTeam) ? defaultHomeTeam : allTeams[0] || "Liverpool"
-  );
-  const [awayTeam, setAwayTeam] = useState<string>(
-    allTeams.includes(defaultAwayTeam) ? defaultAwayTeam : allTeams[1] || "Arsenal"
-  );
-
-  // Synchronize teams when league changes or defaults update
+  const historyTeams = useMemo(() => getAllSeasonTeams(matches), [matches]);
+  const [selection, setSelection] = useState(initialMatchup);
+  const [now, setNow] = useState(Date.now);
+  const division = AVAILABLE_COMPETITIONS.find((item) => item.id === competition)!.division;
+  const schedule = useUpcomingFixtures(division, matches);
+  const fixtures = useMemo(() => upcomingPredictorFixtures(schedule.data ?? [], now), [schedule.data, now]);
   React.useEffect(() => {
-    if (allTeams.includes(defaultHomeTeam)) {
-      setHomeTeam(defaultHomeTeam);
-    } else if (allTeams.length > 0) {
-      setHomeTeam(allTeams[0]);
+    const timer = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const selectFixture = (fixture: UpcomingFixture) => setSelection({ home: fixture.home_team, away: fixture.away_team, fixture });
+  React.useEffect(() => {
+    if (!selection && fixtures[0]) {
+      setSelection({ home: fixtures[0].home_team, away: fixtures[0].away_team, fixture: fixtures[0] });
     }
-
-    if (allTeams.includes(defaultAwayTeam)) {
-      setAwayTeam(defaultAwayTeam);
-    } else if (allTeams.length > 1) {
-      setAwayTeam(allTeams[1]);
-    }
-  }, [defaultHomeTeam, defaultAwayTeam, allTeams]);
+  }, [selection, fixtures]);
+  const selectedFixture = refreshedPredictorFixture(selection?.fixture, fixtures, schedule.isSuccess, now);
+  const unavailable = !!selection?.fixture && !selectedFixture;
+  const homeTeam = selection?.home ?? historyTeams.find((team) => canonicalTeam(team) === canonicalTeam(defaultHomeTeam)) ?? historyTeams[0] ?? defaultHomeTeam;
+  const awayTeam = selection?.away ?? historyTeams.find((team) => canonicalTeam(team) === canonicalTeam(defaultAwayTeam)) ?? historyTeams[1] ?? defaultAwayTeam;
+  const allTeams = useMemo(() => [...new Map([...historyTeams, homeTeam, awayTeam].map((team) => [canonicalTeam(team), team])).values()], [historyTeams, homeTeam, awayTeam]);
+  const predictionHistory = useMemo(() => historyBeforeFixture(matches, selection?.fixture), [matches, selection?.fixture]);
+  const limitedHistory = [homeTeam, awayTeam].filter((team) => !predictionHistory.some((match) => match.result &&
+    (canonicalTeam(match.home_team) === canonicalTeam(team) || canonicalTeam(match.away_team) === canonicalTeam(team))));
 
   // Quick Preset Matches dynamically tailored to the active league
   const presetMatchups = useMemo(() => {
@@ -219,16 +229,20 @@ export const SeasonMatchPredictor: React.FC<SeasonMatchPredictorProps> = ({
   }, [allTeams]);
 
   const handleSwap = () => {
-    setHomeTeam(awayTeam);
-    setAwayTeam(homeTeam);
+    setSelection({ home: awayTeam, away: homeTeam });
   };
 
   const prediction = useMemo(() => {
-    return predictSeasonMatch(matches, homeTeam, awayTeam);
-  }, [matches, homeTeam, awayTeam]);
+    return predictSeasonMatch(predictionHistory, homeTeam, awayTeam, selectedFixture?.odds);
+  }, [predictionHistory, homeTeam, awayTeam, selectedFixture]);
 
   return (
     <div className="space-y-6">
+      <PredictorFixtureBoard fixtures={fixtures} selected={selectedFixture} now={now}
+        loading={schedule.isPending} failed={schedule.isError} refreshing={schedule.isFetching}
+        unavailable={unavailable} onSelect={selectFixture} onRetry={() => { void schedule.refetch(); }} />
+      {selectedFixture && <p role="status" className="text-xs text-muted-foreground">Predicting {homeTeam} v {awayTeam} · {new Date(selectedFixture.kickoff_at!).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} (local time)</p>}
+      {limitedHistory.length > 0 && <p role="status" className="text-xs text-muted-foreground">Limited history for {limitedHistory.join(" and ")}. This prediction relies more on league averages and any available market odds.</p>}
       {/* Distilled Matchup Command & Probability Panel */}
       <div className="rounded-xl bg-card border border-border shadow-xs overflow-hidden">
         {/* Matchup Selector & Derby Presets Bar */}
@@ -237,12 +251,13 @@ export const SeasonMatchPredictor: React.FC<SeasonMatchPredictorProps> = ({
             {/* Home Select */}
             <div className="flex-1 min-w-36">
               <SearchableSelect
+                aria-label="Home team"
                 value={homeTeam}
-                onValueChange={setHomeTeam}
+                onValueChange={(home) => setSelection({ home, away: awayTeam })}
                 options={allTeams.map((t) => ({
                   value: t,
                   label: t,
-                  disabled: t === awayTeam,
+                  disabled: canonicalTeam(t) === canonicalTeam(awayTeam),
                 }))}
                 searchPlaceholder="Search home team..."
                 placeholder="Select home team..."
@@ -265,12 +280,13 @@ export const SeasonMatchPredictor: React.FC<SeasonMatchPredictorProps> = ({
             {/* Away Select */}
             <div className="flex-1 min-w-36">
               <SearchableSelect
+                aria-label="Away team"
                 value={awayTeam}
-                onValueChange={setAwayTeam}
+                onValueChange={(away) => setSelection({ home: homeTeam, away })}
                 options={allTeams.map((t) => ({
                   value: t,
                   label: t,
-                  disabled: t === homeTeam,
+                  disabled: canonicalTeam(t) === canonicalTeam(homeTeam),
                 }))}
                 searchPlaceholder="Search away team..."
                 placeholder="Select away team..."
@@ -290,8 +306,7 @@ export const SeasonMatchPredictor: React.FC<SeasonMatchPredictorProps> = ({
                   key={`${pair.home}-${pair.away}`}
                   type="button"
                   onClick={() => {
-                    setHomeTeam(pair.home);
-                    setAwayTeam(pair.away);
+                    setSelection({ home: pair.home, away: pair.away });
                   }}
                   className={`rounded px-2 py-0.5 text-[11px] font-medium transition-colors border shrink-0 ${
                     isActive
