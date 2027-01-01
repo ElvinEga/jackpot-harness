@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TeamLogo } from "@/components/TeamLogo";
 import { fixtureKey } from "../../lib/seasonsCombos";
@@ -20,8 +20,17 @@ interface Props {
 export function PredictorFixtureBoard({ fixtures, selected, loading, failed, refreshing, unavailable, now, onSelect, onRetry }: Props) {
   const [pickedDate, setPickedDate] = useState<string>();
   const [expanded, setExpanded] = useState(false);
+  const selectedDate = selected?.kickoff_at ? localFixtureDate(selected.kickoff_at) : undefined;
+  const previousSelectedDate = useRef(selectedDate);
+  useEffect(() => {
+    // Follow a moved game only when viewing its old day; preserve other date browsing.
+    if (selectedDate && pickedDate === previousSelectedDate.current && selectedDate !== previousSelectedDate.current) {
+      setPickedDate(selectedDate);
+    }
+    previousSelectedDate.current = selectedDate;
+  }, [selectedDate, pickedDate]);
   const dates = [...new Set(fixtures.map((fixture) => localFixtureDate(fixture.kickoff_at!)))];
-  const activeDate = pickedDate ?? (selected?.kickoff_at ? localFixtureDate(selected.kickoff_at) : dates[0]) ?? localFixtureDate(now);
+  const activeDate = pickedDate ?? selectedDate ?? dates[0] ?? localFixtureDate(now);
   const games = fixtures.filter((fixture) => localFixtureDate(fixture.kickoff_at!) === activeDate);
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const chooseDate = (date: string) => { setPickedDate(date); setExpanded(false); };
