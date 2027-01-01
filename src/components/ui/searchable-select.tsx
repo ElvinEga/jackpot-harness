@@ -29,6 +29,7 @@ export interface SearchableSelectProps {
   clearable?: boolean;
   size?: "default" | "sm" | "xs";
   align?: "start" | "center" | "end";
+  "aria-label"?: string;
 }
 
 export const SearchableSelect: React.FC<SearchableSelectProps> = ({
@@ -45,6 +46,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
   clearable = false,
   size = "default",
   align = "start",
+  "aria-label": ariaLabel,
 }) => {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -114,6 +116,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
             type="button"
             disabled={disabled}
             role="combobox"
+            aria-label={ariaLabel}
             aria-expanded={open}
             aria-haspopup="listbox"
             className={cn(
