@@ -4,7 +4,7 @@ import type { SeasonIndex, SeasonMatch, UpcomingFixture } from "./seasonTypes";
 const seasonIndexCache = new Map<string, SeasonIndex>();
 const seasonMatchesCache = new Map<string, SeasonMatch[]>();
 const allMatchesCache = new Map<string, SeasonMatch[]>();
-const fixturesCache = new Map<string, UpcomingFixture[]>();
+
 
 export const AVAILABLE_COMPETITIONS = [
   {
@@ -249,18 +249,13 @@ export async function fetchAllSeasonMatches(
  * covers. It changes only when the data is re-synced and redeployed.
  */
 export async function fetchUpcomingFixtures(): Promise<UpcomingFixture[]> {
-  if (fixturesCache.has("fixtures")) {
-    return fixturesCache.get("fixtures")!;
-  }
-
   const url = "/data/seasons/fixtures.json";
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
   if (!res.ok) {
     throw new Error(`Failed to load upcoming fixtures: HTTP ${res.status} ${res.statusText}`);
   }
 
   const data: UpcomingFixture[] = await res.json();
-  fixturesCache.set("fixtures", data);
   return data;
 }
 
