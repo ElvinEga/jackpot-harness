@@ -105,7 +105,8 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
   );
 
   const leagueFixtures = useMemo(
-    () => card.filter((f) => f.division === currentComp.division),
+    () => card.filter((f) => f.division === currentComp.division &&
+      (!f.kickoff_at || Date.parse(f.kickoff_at) > Date.now())),
     [card, currentComp.division]
   );
   const dates = useMemo(
@@ -172,10 +173,10 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
     return (
       <div className="flex flex-col items-center justify-center gap-3 p-12 text-center">
         <h3 className="text-sm font-bold text-foreground">
-          No upcoming {currentComp.name} fixtures this week
+          No upcoming {currentComp.name} fixtures in the next four weeks
         </h3>
         <p className="text-xs text-muted-foreground max-w-md">
-          The schedule covers the next seven days. There may be a break between matches.
+          No scheduled matches were found in the next four weeks. Check again when the league resumes.
         </p>
         <SearchableSelect
           size="sm"
@@ -311,9 +312,9 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
                 {selected.lambdaHome} + {selected.lambdaAway} expected goals, split{" "}
                 {Math.round(selected.firstHalfShare * 100)} / {100 - Math.round(selected.firstHalfShare * 100)}{" "}
                 between the halves from this league's own history ·{" "}
-                {selected.fixture.source === "espn"
-                  ? "ESPN schedule, market prices unavailable"
-                  : `prices ${selected.fixture.odds.home ?? "—"} / ${selected.fixture.odds.draw ?? "—"} / ${selected.fixture.odds.away ?? "—"}`}
+                {selected.fixture.odds.home == null
+                  ? "Market prices unavailable"
+                  : `prices ${selected.fixture.odds.home} / ${selected.fixture.odds.draw ?? "—"} / ${selected.fixture.odds.away ?? "—"}`}
               </p>
             </div>
 
