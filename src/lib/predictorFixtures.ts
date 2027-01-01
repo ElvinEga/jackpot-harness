@@ -21,8 +21,15 @@ export function refreshedPredictorFixture(
   scheduleLoaded: boolean,
   now: number,
 ): UpcomingFixture | undefined {
-  if (!selected?.kickoff_at || !(Date.parse(selected.kickoff_at) > now)) return undefined;
-  return scheduleLoaded ? fixtures.find((fixture) => fixtureKey(fixture) === fixtureKey(selected)) : selected;
+  if (!selected) return undefined;
+  const current = scheduleLoaded ? fixtures.find((fixture) => {
+    if (fixture.division !== selected.division) return false;
+    if (fixture.source === selected.source && fixture.source_event_id && selected.source_event_id) {
+      return fixture.source_event_id === selected.source_event_id;
+    }
+    return fixtureKey(fixture) === fixtureKey(selected);
+  }) : selected;
+  return current?.kickoff_at && Date.parse(current.kickoff_at) > now ? current : undefined;
 }
 
 export function historyBeforeFixture(matches: SeasonMatch[], fixture?: UpcomingFixture): SeasonMatch[] {
