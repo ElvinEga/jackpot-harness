@@ -30,6 +30,7 @@ interface ESPNCompetitor {
 }
 
 interface ESPNEvent {
+  id?: string;
   date?: string;
   competitions?: {
     date?: string;
@@ -78,6 +79,7 @@ function scheduleFixture(
   const year = kickoff.getUTCFullYear() - (kickoff.getUTCMonth() < 6 ? 1 : 0);
   return {
     source: "espn",
+    source_event_id: event.id,
     kickoff_at: kickoff.toISOString(),
     season: `${year}-${year + 1}`,
     date,
