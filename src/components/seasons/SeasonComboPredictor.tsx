@@ -23,7 +23,7 @@ import {
   AVAILABLE_COMPETITIONS,
   getCompetitionFlag,
 } from "../../lib/seasonsData";
-import type { ComboFamily, ComboQuote, SeasonMatch } from "../../lib/seasonTypes";
+import type { ComboFamily, ComboQuote, SeasonMatch, UpcomingFixture } from "../../lib/seasonTypes";
 import { SeasonComboDayBoard } from "./SeasonComboDayBoard";
 
 interface SeasonComboPredictorProps {
@@ -31,7 +31,7 @@ interface SeasonComboPredictorProps {
   matches: SeasonMatch[];
   competition: string;
   onCompetitionChange: (comp: string) => void;
-  onPredictMatchup?: (home: string, away: string) => void;
+  onPredictMatchup?: (home: string, away: string, fixture?: UpcomingFixture) => void;
 }
 
 const FAMILY_LABEL: Record<ComboFamily, string> = {
@@ -297,7 +297,7 @@ export const SeasonComboPredictor: React.FC<SeasonComboPredictorProps> = ({
                       variant="outline"
                       size="sm"
                       onClick={() =>
-                        onPredictMatchup(selected.fixture.home_team, selected.fixture.away_team)
+                        onPredictMatchup(selected.fixture.home_team, selected.fixture.away_team, selected.fixture)
                       }
                       className="gap-1 mt-1"
                     >
